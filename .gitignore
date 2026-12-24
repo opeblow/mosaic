@@ -1,0 +1,62 @@
+# Python environments, bytecode, tests and coverage
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.pytest-*/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# CMake and compiled native outputs
+/build/
+/cpp/build*/
+cmake-build-*/
+*.obj
+*.pdb
+*.exe
+*.pyd
+*.so
+*.dylib
+*.dll
+*.lib
+*.exp
+
+# Node and local package caches
+node_modules/
+web/node_modules/
+web/dist/
+.npm-cache/
+*.tsbuildinfo
+
+# Convex local state and generated client files
+.convex/
+convex/_generated/
+
+# Local experiment outputs are reproducible and remain on the workstation.
+# Keep historical artifacts locally; do not add hundreds of MB to Git history.
+/outputs/
+/artifacts/
+
+# Secrets and local environment configuration
+.env
+.env.*
+!.env.example
+sentry.properties
+
+# OS and editor state
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+pytestdebug.log
