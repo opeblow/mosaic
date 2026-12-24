@@ -40,6 +40,7 @@ mosaic/
 ├── schemas/                       # Versioned JSON data contracts
 ├── scripts/                       # Evaluation, schema, benchmark utilities
 ├── tests/
+│   ├── fixtures/                  # Small checked-in test data
 │   ├── python/                    # Unit, integration, and adapter tests
 │   └── integration/               # Vertical-slice tests
 ├── web/
