@@ -115,6 +115,10 @@ mosaic/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
 │   ├── workflows/
+│   │   ├── python.yml
+│   │   ├── native.yml
+│   │   ├── frontend.yml
+│   │   ├── pages.yml               # Builds and deploys the static recorded replay
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── configs/scenarios/             # D1–D6 and S1–S2 YAML scenarios
 ├── convex/
@@ -126,6 +130,8 @@ mosaic/
 │   ├── src/                       # Geometry, collision, uncertainty, bindings
 │   └── tests/                     # C++ unit tests
 ├── docs/                          # Architecture, evaluation, integrations, guides
+├── deploy/
+│   └── evaluation-data.tar.gz     # Compressed real evaluation artifacts for Pages
 ├── python/
 │   ├── mosaic_common/             # Contracts, geometry, logging, Convex, observability
 │   ├── mosaic_sim/                # Simulation, dynamics, sensors
@@ -140,7 +146,7 @@ mosaic/
 │   ├── mosaic_safety/             # Monitor and fallback
 │   └── mosaic_eval/               # Metrics, CLI, lifecycle, Daytona adapter
 ├── schemas/                       # JSON contracts
-├── scripts/                       # Evaluation, schema, and benchmark utilities
+├── scripts/                       # Evaluation, schema, benchmark, and Pages export tools
 ├── tests/
 │   ├── fixtures/                  # Small checked-in test data
 │   ├── python/                    # Unit and integration-level Python tests
