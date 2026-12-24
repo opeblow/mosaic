@@ -1,0 +1,69 @@
+{
+  "$defs": {
+    "Pose2D": {
+      "properties": {
+        "x_m": {
+          "title": "X M",
+          "type": "number"
+        },
+        "y_m": {
+          "title": "Y M",
+          "type": "number"
+        },
+        "yaw_rad": {
+          "default": 0.0,
+          "title": "Yaw Rad",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x_m",
+        "y_m"
+      ],
+      "title": "Pose2D",
+      "type": "object"
+    }
+  },
+  "$id": "mosaic://schemas/ego_odometry.schema.json",
+  "description": "Ego's own state estimate; never contains other agents' ground truth.",
+  "properties": {
+    "accel_m_s2": {
+      "default": 0.0,
+      "title": "Accel M S2",
+      "type": "number"
+    },
+    "frame_id": {
+      "title": "Frame Id",
+      "type": "integer"
+    },
+    "pose": {
+      "$ref": "#/$defs/Pose2D"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "speed_m_s": {
+      "title": "Speed M S",
+      "type": "number"
+    },
+    "steer_rad": {
+      "default": 0.0,
+      "title": "Steer Rad",
+      "type": "number"
+    },
+    "timestamp_s": {
+      "title": "Timestamp S",
+      "type": "number"
+    }
+  },
+  "required": [
+    "run_id",
+    "frame_id",
+    "timestamp_s",
+    "pose",
+    "speed_m_s"
+  ],
+  "title": "EgoOdometry",
+  "type": "object"
+}
