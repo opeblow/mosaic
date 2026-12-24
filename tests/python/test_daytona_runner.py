@@ -12,10 +12,7 @@ from mosaic_eval import run_experiment as cli
 
 ROOT = Path(__file__).resolve().parents[2]
 D1_CONFIG = ROOT / "configs" / "scenarios" / "D1_bus_occluded_pedestrian.yaml"
-D1_REPORT = (
-    ROOT / "outputs" / "baselines" / "day22_false_braking_v2"
-    / "D1_bus_occluded_pedestrian" / "report.json"
-)
+D1_REPORT = ROOT / "tests" / "fixtures" / "sample_experiment_report.json"
 
 
 @dataclass
