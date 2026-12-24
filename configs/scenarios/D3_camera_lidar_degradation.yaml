@@ -1,0 +1,56 @@
+schema_version: "1.0.0"
+scenario_id: "D3_camera_lidar_degradation"
+name: "Camera and LiDAR Degradation"
+description: "Camera and LiDAR degrade after 3s; tests degraded sensor risk and slow-roll fallback."
+seed: 103
+duration_s: 10.0
+dt_s: 0.1
+map:
+  type: "straight_two_lane"
+  length_m: 250.0
+  lane_width_m: 3.5
+ego:
+  id: "ego"
+  model: "bicycle"
+  start: { x_m: 10.0, y_m: 0.0, yaw_rad: 0.0, speed_m_s: 10.0 }
+  goal: { type: "reach_x", x_m: 100.0 }
+agents:
+  - id: "lead_1"
+    type: "vehicle"
+    behavior: "constant_speed"
+    start: { x_m: 35.0, y_m: 0.0, yaw_rad: 0.0, speed_m_s: 8.0 }
+sensors:
+  - id: "cam_front"
+    type: "camera"
+    fov_deg: 90
+    range_m: 80
+    rate_hz: 10
+    noise:
+      range_std_m: 0.5
+      bearing_std_rad: 0.01
+      miss_probability: 0.02
+      degrade_after_s: 3.0
+      degrade_miss_probability: 0.9
+      degrade_range_std_m: 2.0
+      degrade_bearing_std_rad: 0.05
+  - id: "lidar_top"
+    type: "lidar"
+    fov_deg: 360
+    range_m: 60
+    rate_hz: 10
+    noise:
+      range_std_m: 0.05
+      bearing_std_rad: 0.005
+      miss_probability: 0.01
+      degrade_after_s: 3.0
+      degrade_miss_probability: 0.9
+      degrade_range_std_m: 1.0
+      degrade_bearing_std_rad: 0.03
+memory_enabled: true
+autonomy:
+  mode: "closed_loop"
+  prediction_model: "cv"
+  desired_speed_m_s: 10.0
+  safety_monitor_enabled: true
+evaluation:
+  metrics: ["collision_count", "min_ttc", "min_separation_m", "ade_m", "fde_m"]
