@@ -1,9 +1,29 @@
 import { interpolateReplay, observationWorldPosition } from "./replay.js";
 
+const BASE_PATH = document.querySelector('meta[name="mosaic-base-path"]')?.content || "";
+const withBase = (path) => `${BASE_PATH}${path}`;
+let replayIndexPromise = null;
+
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const safe = (value) => String(value ?? "—").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const api = async (path) => {
-  const response = await fetch(path, { headers: { Accept: "application/json" } });
+  let resource = path;
+  if (BASE_PATH) {
+    const request = new URL(path, location.origin);
+    if (request.pathname === "/api/summary") resource = "/data/summary.json";
+    else if (request.pathname === "/api/experiments") resource = "/data/experiments.json";
+    else if (request.pathname === "/api/replay") {
+      replayIndexPromise ||= fetch(withBase("/data/replay-index.json")).then((response) => {
+        if (!response.ok) throw new Error(`Request failed (${response.status})`);
+        return response.json();
+      });
+      const index = await replayIndexPromise;
+      const file = index[request.searchParams.get("id") || ""];
+      if (!file) throw new Error("Recorded experiment not found");
+      resource = `/data/replays/${file}.json`;
+    } else throw new Error("Static data route not found");
+  }
+  const response = await fetch(withBase(resource), { headers: { Accept: "application/json" } });
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
     throw new Error(body.detail || body.error || `Request failed (${response.status})`);
@@ -12,7 +32,7 @@ const api = async (path) => {
 };
 
 function header(active = "") {
-  return `<header class="site-header"><a class="brand" href="/" aria-label="MOSAIC home"><span class="brand-mark">M/</span><span><span class="brand-name">MOSAIC</span><span class="brand-sub">Autonomous systems research</span></span></a><nav class="nav" aria-label="Main navigation"><a href="/method" ${active === "method" ? 'aria-current="page"' : ""}>System</a><a href="/experiments" ${active === "experiments" ? 'aria-current="page"' : ""}>Evidence</a><a href="/simulator" ${active === "simulator" ? 'aria-current="page"' : ""}>Replay</a><a class="nav-cta" href="/simulator">Open simulation</a></nav></header>`;
+  return `<header class="site-header"><a class="brand" href="${withBase("/")}" aria-label="MOSAIC home"><span class="brand-mark">M/</span><span><span class="brand-name">MOSAIC</span><span class="brand-sub">Autonomous systems research</span></span></a><details class="nav-menu"><summary aria-label="Toggle main navigation">Menu</summary><nav class="nav" aria-label="Main navigation"><a href="${withBase("/method")}" ${active === "method" ? 'aria-current="page"' : ""}>System</a><a href="${withBase("/experiments")}" ${active === "experiments" ? 'aria-current="page"' : ""}>Evidence</a><a href="${withBase("/simulator")}" ${active === "simulator" ? 'aria-current="page"' : ""}>Replay</a><a class="nav-cta" href="${withBase("/simulator")}">Open simulation</a></nav></details></header>`;
 }
 
 const pipeline = [
@@ -219,7 +239,7 @@ function crossMark(ctx, x, y, label, color) {
 }
 
 function footer() {
-  return `<footer class="footer"><span>MOSAIC · Multidimensional Autonomous Systems for Intelligent Control</span><span class="footer-links"><a href="/method">Architecture</a><a href="/experiments">Evaluation evidence</a><a href="/simulator">Recorded replay</a></span><span>Research simulation · synthetic sensors</span></footer>`;
+  return `<footer class="footer"><span>MOSAIC · Multidimensional Autonomous Systems for Intelligent Control</span><span class="footer-links"><a href="${withBase("/method")}">Architecture</a><a href="${withBase("/experiments")}">Evaluation evidence</a><a href="${withBase("/simulator")}">Recorded replay</a></span><span>Research simulation · synthetic sensors</span></footer>`;
 }
 
 function metric(value, digits = 2, suffix = "") {
@@ -239,7 +259,7 @@ function experimentMetric(run, key) {
 
 async function landing() {
   const root = $("#app");
-  root.innerHTML = `${header()}<main><section class="hero hero-cinematic"><div class="hero-image" role="img" aria-label="Electric blue autonomous car rendered in a night driving scene"></div><div class="hero-data"><div class="hero-runline"><span class="live-dot"></span><span id="hero-run-label">RECORDED SIMULATION REPLAY</span><span id="hero-time">Loading replay�</span></div><div class="hero-callout callout-speed"><span class="callout-icon">&#8599;</span><span class="callout-label">Ego speed</span><strong id="hero-speed">�</strong><i class="callout-line"></i></div><div class="hero-callout callout-track"><span class="callout-icon">&#9678;</span><span class="callout-label">Estimated tracks</span><strong id="hero-tracks">�</strong><i class="callout-line"></i></div><div class="hero-stats"><div><strong id="hero-runs">65</strong><span>Recorded runs</span></div><div><strong id="hero-closed">30</strong><span>Closed-loop baselines</span></div><div><strong id="hero-collisions">0</strong><span>Collisions D1�D6</span></div></div><span class="hero-source">RECORDED SIMULATION � SYNTHETIC SENSORS</span></div><div class="hero-copy"><div class="eyebrow">Autonomous systems / MOSAIC</div><h1>Driving change<br><span>in how we live.</span></h1><p>Getting autonomous vehicles onto the road takes more than a promising prototype. We are building observable systems and evidence for every decision.</p><div class="hero-accordion"><details open><summary>Better safety</summary><p>Review logged risk, proposed control, and independent safety verdicts together in the recorded replay.</p></details><details><summary>Best quality</summary><p>Compare repeatable scenario results with their evaluation mode, seed, and run provenance attached.</p></details><details><summary>Easy living</summary><p>Follow how perception, tracking, prediction, planning, and control work together in simulation.</p></details><details><summary>Smart outlook</summary><p>See clear boundaries between measured simulation results and features the campaign did not assess.</p></details></div><div class="hero-actions"><a class="button-primary" href="/simulator">Explore self driving <span aria-hidden="true">&#8599;</span></a></div><div class="hero-caption">RECORDED RESEARCH SIMULATION � NOT A LIVE VEHICLE</div></div></section><section class="section" id="system"><div class="section-heading"><div><div class="eyebrow">01 / System architecture</div><h2>One closed loop. Every decision accounted for.</h2></div><p>Each stage is grounded in the Python simulation and its recorded outputs. The experience exposes what the implementation runs today, not a roadmap presented as capability.</p></div><div class="architecture-grid">${pipeline.map(([n, title, desc]) => `<article class="arch-item"><span class="arch-no">${n}</span><h3>${safe(title)}</h3><p>${safe(desc)}</p></article>`).join("")}</div></section><section class="section"><div class="section-heading"><div><div class="eyebrow">02 / Evaluation evidence</div><h2>Evidence with its scenario attached.</h2></div><p>Five-seed local simulation campaign. Open-loop and closed-loop results are kept separate; sensor observations and semantic labels are synthetic.</p></div><div class="evidence-band" id="evidence-stats"><div class="evidence-stat"><strong>—</strong><span>Evaluation runs</span></div><div class="evidence-stat"><strong>—</strong><span>Closed-loop baseline runs</span></div><div class="evidence-stat"><strong>—</strong><span>Recorded collisions in D1–D6</span></div><div class="evidence-stat"><strong>—</strong><span>Paired D5 native speedup</span></div></div><div class="research-warning">30 closed-loop baseline runs recorded zero collisions across D1–D6. S2 is an open-loop baseline and collided in every seed. These are bounded synthetic simulation results, not a real-world safety claim.</div></section><section class="section"><div class="section-heading"><div><div class="eyebrow">03 / Scenario results</div><h2>Different conditions. Different evidence.</h2></div><p>Each row reports mean results across five seeds. S1 and S2 are open-loop; D1–D6 are closed-loop. S2 collisions must not be attributed to closed-loop autonomy.</p></div><div class="scenario-table-wrap"><table class="scenario-table"><thead><tr><th>Scenario</th><th>Mode</th><th>Collision events / run</th><th>Min OBB clearance</th><th>Route progress</th><th>Position RMSE</th></tr></thead><tbody id="scenario-results"><tr><td colspan="6">Loading local evaluation evidence…</td></tr></tbody></table></div><div class="research-warning">Perception uses synthetic observations. D3 and D6 sensor recall is low under configured degradation. The displayed metrics do not establish camera or LiDAR accuracy.</div></section><section class="section"><div class="section-heading"><div><div class="eyebrow">04 / Follow a run</div><h2>Inspect the recorded state, frame by frame.</h2></div><p>Tracks, sensor observations, predictions, selected planner trajectory, risk, controller output and safety verdict are loaded from one synchronized recorded experiment.</p></div><div class="architecture-flow"><div class="flow-node">01 / OBSERVE<small>Synthetic sensor replay</small></div><div class="flow-node">02 / ESTIMATE<small>Tracks + world state</small></div><div class="flow-node">03 / PREDICT<small>Recorded hypotheses</small></div><div class="flow-node">04 / ASSESS<small>Logged risk + TTC</small></div><div class="flow-node">05 / PLAN<small>Selected trajectory</small></div><div class="flow-node">06 / ACT<small>Proposed + applied command</small></div><div class="flow-node">07 / VERIFY<small>Safety verdict</small></div></div><div class="hero-actions"><a class="button-primary" href="/simulator">Open the simulation replay</a><a class="button-secondary experiments-link" href="/experiments">Inspect all experiments</a></div></section></main>${footer()}`;
+  root.innerHTML = `${header()}<main><section class="hero hero-cinematic"><div class="hero-image" role="img" aria-label="Electric blue autonomous car rendered in a night driving scene"></div><div class="hero-data"><div class="hero-runline"><span class="live-dot"></span><span id="hero-run-label">RECORDED SIMULATION REPLAY</span><span id="hero-time">Loading replay�</span></div><div class="hero-callout callout-speed"><span class="callout-icon">&#8599;</span><span class="callout-label">Ego speed</span><strong id="hero-speed">�</strong><i class="callout-line"></i></div><div class="hero-callout callout-track"><span class="callout-icon">&#9678;</span><span class="callout-label">Estimated tracks</span><strong id="hero-tracks">�</strong><i class="callout-line"></i></div><div class="hero-stats"><div><strong id="hero-runs">65</strong><span>Recorded runs</span></div><div><strong id="hero-closed">30</strong><span>Closed-loop baselines</span></div><div><strong id="hero-collisions">0</strong><span>Collisions D1�D6</span></div></div><span class="hero-source">RECORDED SIMULATION � SYNTHETIC SENSORS</span></div><div class="hero-copy"><div class="eyebrow">Autonomous systems / MOSAIC</div><h1>Driving change<br><span>in how we live.</span></h1><p>Getting autonomous vehicles onto the road takes more than a promising prototype. We are building observable systems and evidence for every decision.</p><div class="hero-accordion"><details open><summary>Better safety</summary><p>Review logged risk, proposed control, and independent safety verdicts together in the recorded replay.</p></details><details><summary>Best quality</summary><p>Compare repeatable scenario results with their evaluation mode, seed, and run provenance attached.</p></details><details><summary>Easy living</summary><p>Follow how perception, tracking, prediction, planning, and control work together in simulation.</p></details><details><summary>Smart outlook</summary><p>See clear boundaries between measured simulation results and features the campaign did not assess.</p></details></div><div class="hero-actions"><a class="button-primary" href="${withBase("/simulator")}">Explore self driving <span aria-hidden="true">&#8599;</span></a></div><div class="hero-caption">RECORDED RESEARCH SIMULATION � NOT A LIVE VEHICLE</div></div></section><section class="section" id="system"><div class="section-heading"><div><div class="eyebrow">01 / System architecture</div><h2>One closed loop. Every decision accounted for.</h2></div><p>Each stage is grounded in the Python simulation and its recorded outputs. The experience exposes what the implementation runs today, not a roadmap presented as capability.</p></div><div class="architecture-grid">${pipeline.map(([n, title, desc]) => `<article class="arch-item"><span class="arch-no">${n}</span><h3>${safe(title)}</h3><p>${safe(desc)}</p></article>`).join("")}</div></section><section class="section"><div class="section-heading"><div><div class="eyebrow">02 / Evaluation evidence</div><h2>Evidence with its scenario attached.</h2></div><p>Five-seed local simulation campaign. Open-loop and closed-loop results are kept separate; sensor observations and semantic labels are synthetic.</p></div><div class="evidence-band" id="evidence-stats"><div class="evidence-stat"><strong>—</strong><span>Evaluation runs</span></div><div class="evidence-stat"><strong>—</strong><span>Closed-loop baseline runs</span></div><div class="evidence-stat"><strong>—</strong><span>Recorded collisions in D1–D6</span></div><div class="evidence-stat"><strong>—</strong><span>Paired D5 native speedup</span></div></div><div class="research-warning">30 closed-loop baseline runs recorded zero collisions across D1–D6. S2 is an open-loop baseline and collided in every seed. These are bounded synthetic simulation results, not a real-world safety claim.</div></section><section class="section"><div class="section-heading"><div><div class="eyebrow">03 / Scenario results</div><h2>Different conditions. Different evidence.</h2></div><p>Each row reports mean results across five seeds. S1 and S2 are open-loop; D1–D6 are closed-loop. S2 collisions must not be attributed to closed-loop autonomy.</p></div><div class="scenario-table-wrap"><table class="scenario-table"><thead><tr><th>Scenario</th><th>Mode</th><th>Collision events / run</th><th>Min OBB clearance</th><th>Route progress</th><th>Position RMSE</th></tr></thead><tbody id="scenario-results"><tr><td colspan="6">Loading local evaluation evidence…</td></tr></tbody></table></div><div class="research-warning">Perception uses synthetic observations. D3 and D6 sensor recall is low under configured degradation. The displayed metrics do not establish camera or LiDAR accuracy.</div></section><section class="section"><div class="section-heading"><div><div class="eyebrow">04 / Follow a run</div><h2>Inspect the recorded state, frame by frame.</h2></div><p>Tracks, sensor observations, predictions, selected planner trajectory, risk, controller output and safety verdict are loaded from one synchronized recorded experiment.</p></div><div class="architecture-flow"><div class="flow-node">01 / OBSERVE<small>Synthetic sensor replay</small></div><div class="flow-node">02 / ESTIMATE<small>Tracks + world state</small></div><div class="flow-node">03 / PREDICT<small>Recorded hypotheses</small></div><div class="flow-node">04 / ASSESS<small>Logged risk + TTC</small></div><div class="flow-node">05 / PLAN<small>Selected trajectory</small></div><div class="flow-node">06 / ACT<small>Proposed + applied command</small></div><div class="flow-node">07 / VERIFY<small>Safety verdict</small></div></div><div class="hero-actions"><a class="button-primary" href="${withBase("/simulator")}">Open the simulation replay</a><a class="button-secondary experiments-link" href="${withBase("/experiments")}">Inspect all experiments</a></div></section></main>${footer()}`;
 
   try {
     const [summary, runs] = await Promise.all([api("/api/summary"), api("/api/experiments")]);
@@ -264,9 +284,8 @@ async function landing() {
         const frame = interpolateReplay(data.frames, time);
         $("#hero-speed").textContent = `${frame.ego.speed_m_s.toFixed(1)} m/s`;
         $("#hero-tracks").textContent = String(frame.tracks.length);
-        $("#hero-safety").textContent = frame.safety_verdict?.approved ? "APPROVED" : (frame.safety_verdict ? "OVERRIDE" : "NOT LOGGED");
         $("#hero-time").textContent = `SIM TIME ${time.toFixed(1)} S · FRAME ${frame.frame_id}`;
-        requestAnimationFrame(tick);
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
     }
@@ -324,7 +343,7 @@ async function simulator() {
         data = await api(`/api/replay?id=${encodeURIComponent(key)}`);
         playhead = data.frames[0]?.timestamp_s || 0;
         selectedObject = null;
-        history.replaceState({}, "", `/simulator?id=${encodeURIComponent(key)}`);
+        history.replaceState({}, "", `${withBase("/simulator")}?id=${encodeURIComponent(key)}`);
         drawLayout();
       } catch (error) {
         target.innerHTML = `<div class="error-state">Could not load this replay: ${safe(error.message)}</div>`;
@@ -337,16 +356,22 @@ async function simulator() {
       $("#replay-app").innerHTML = `<div class="sim-layout"><section class="sim-main"><div class="scene-panel"><div class="scene-header"><span class="scene-tag">${safe(rec.scenario_id)} · SEED ${rec.seed}</span><span class="scene-tag">FRAME <b id="frame-index">0</b></span></div><canvas id="simulation-canvas" aria-label="Top-down recorded MOSAIC simulation with actual subsystem overlays"></canvas></div><div class="overlay-bar"><label class="toggle"><input data-overlay="truth" type="checkbox" checked> simulation state</label><label class="toggle"><input data-overlay="tracks" type="checkbox" checked> tracks</label><label class="toggle"><input data-overlay="detections" type="checkbox"> sensor observations</label><label class="toggle"><input data-overlay="predictions" type="checkbox" checked> predictions</label><label class="toggle"><input data-overlay="plan" type="checkbox" checked> selected plan</label><label class="toggle"><input data-overlay="uncertainty" type="checkbox"> uncertainty</label></div><div class="timeline"><div class="timeline-row"><button class="play-button" id="play-control" aria-label="Play or pause recorded simulation">PLAY</button><button class="play-button" id="restart-control" aria-label="Restart recorded simulation">RESET</button><input id="timeline-control" type="range" min="0" max="${Math.max(0, data.frames.length - 1)}" step="1" value="0" aria-label="Simulation replay timeline"><select class="speed-select" id="speed-control" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><span class="time-label" id="time-display">00.00 / ${Number(finalFrame?.timestamp_s || 0).toFixed(2)} s</span></div><div class="timeline-caption"><span>RECORDED TIMESTAMPS · INTERPOLATION ONLY BETWEEN SAVED STATES</span><span id="mode-display">${safe(rec.evaluation_mode.toUpperCase())} · ${safe(rec.actual_execution_provenance.actual_execution_mode.toUpperCase())}</span></div></div></section><aside class="telemetry-panel"><section class="panel-section"><div class="panel-label">Current replay state</div><div class="telemetry-grid"><div class="telemetry-cell"><strong id="ego-speed">—</strong><span>EGO SPEED · M/S</span></div><div class="telemetry-cell"><strong id="track-count">—</strong><span>ESTIMATED TRACKS</span></div><div class="telemetry-cell"><strong id="planner-status">—</strong><span>PLANNER</span></div><div class="telemetry-cell"><strong id="collision-state">—</strong><span>COLLISION EVENT</span></div></div></section><section class="panel-section"><div class="panel-label">Recorded risk assessment</div><div id="risk-data"></div></section><section class="panel-section"><div class="panel-label">Safety monitor</div><div id="safety-data"></div></section><section class="panel-section"><div class="panel-label">Estimated object inspection</div><div id="object-data"></div></section><section class="panel-section"><div class="panel-label">Run provenance</div><div class="object-inspector">${safe(rec.variant)}\nrequested ${safe(rec.requested_execution_mode)} / actual ${safe(rec.actual_execution_provenance.actual_execution_mode)}\nnative calls ${rec.actual_execution_provenance.native_operations_invoked}\nPython calls ${rec.actual_execution_provenance.python_operations_invoked}\nconfig ${safe(rec.config_hash.slice(0, 16))}…</div></section></aside></div>`;
       const canvas = $("#simulation-canvas");
       const draw = (now) => {
-        if (!data || !$("#simulation-canvas")) return;
-        if (playing && lastNow !== null) {
+        raf = 0;
+        if (!data || !canvas.isConnected || !playing) return;
+        if (lastNow !== null) {
           playhead += Math.max(0, (now - lastNow) / 1000) * speed;
           const end = data.frames.at(-1)?.timestamp_s || 0;
-          if (playhead >= end) { playhead = end; playing = false; $("#play-control").textContent = "PLAY"; }
+          if (playhead >= end) {
+            playhead = end;
+            playing = false;
+            $("#play-control").textContent = "PLAY";
+          }
         }
         lastNow = now;
         const frame = interpolateReplay(data.frames, playhead);
         if (frame) updateFrame(frame);
-        raf = requestAnimationFrame(draw);
+        if (playing) raf = requestAnimationFrame(draw);
+        else lastNow = null;
       };
       const updateFrame = (frame) => {
         const toggles = Object.fromEntries([...document.querySelectorAll("[data-overlay]")].map((x) => [x.dataset.overlay, x.checked]));
@@ -366,13 +391,34 @@ async function simulator() {
         $("#safety-data").innerHTML = verdict ? `<div class="safety-state ${verdict.approved ? "" : "warning"}">${verdict.approved ? "COMMAND APPROVED" : safe(verdict.fallback_mode || "COMMAND REJECTED")}<small>${safe((verdict.reasons || []).join(" · ") || "No reasons recorded")}<br>applied ${metric(frame.applied_command?.accel_m_s2, 2)} m/s² · ${safe(frame.applied_command?.source)}</small></div>` : `<div class="safety-state">${data.experiment.evaluation_mode === "open_loop" ? "NOT ACTIVE · OPEN-LOOP" : "No verdict recorded at this frame"}</div>`;
         $("#object-data").innerHTML = inspectorMarkup(frame, selectedObject);
       };
-      $("#play-control").addEventListener("click", () => { playing = !playing; lastNow = null; $("#play-control").textContent = playing ? "PAUSE" : "PLAY"; });
-      $("#restart-control").addEventListener("click", () => { playhead = data.frames[0]?.timestamp_s || 0; playing = false; lastNow = null; $("#play-control").textContent = "PLAY"; });
-      $("#timeline-control").addEventListener("input", (event) => { const frame = data.frames[Number(event.target.value)]; playhead = frame.timestamp_s; playing = false; lastNow = null; $("#play-control").textContent = "PLAY"; });
+      updateFrame(interpolateReplay(data.frames, playhead));
+      $("#play-control").addEventListener("click", () => {
+        playing = !playing;
+        lastNow = null;
+        $("#play-control").textContent = playing ? "PAUSE" : "PLAY";
+        if (playing && !raf) raf = requestAnimationFrame(draw);
+        if (!playing && raf) { cancelAnimationFrame(raf); raf = 0; }
+      });
+      $("#restart-control").addEventListener("click", () => {
+        playhead = data.frames[0]?.timestamp_s || 0;
+        playing = false;
+        lastNow = null;
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        $("#play-control").textContent = "PLAY";
+        updateFrame(interpolateReplay(data.frames, playhead));
+      });
+      $("#timeline-control").addEventListener("input", (event) => {
+        const frame = data.frames[Number(event.target.value)];
+        playhead = frame.timestamp_s;
+        playing = false;
+        lastNow = null;
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        $("#play-control").textContent = "PLAY";
+        updateFrame(frame);
+      });
       $("#speed-control").addEventListener("change", (event) => { speed = Number(event.target.value); });
-      document.querySelectorAll("[data-overlay]").forEach((input) => input.addEventListener("change", () => drawScene(canvas, interpolateReplay(data.frames, playhead), data.config, Object.fromEntries([...document.querySelectorAll("[data-overlay]")].map((x) => [x.dataset.overlay, x.checked])))));
+      document.querySelectorAll("[data-overlay]").forEach((input) => input.addEventListener("change", () => updateFrame(interpolateReplay(data.frames, playhead))));
       $("#object-data").addEventListener("click", (event) => { const button = event.target.closest("[data-object-id]"); if (!button) return; selectedObject = button.dataset.objectId; updateFrame(interpolateReplay(data.frames, playhead)); });
-      raf = requestAnimationFrame(draw);
     };
 
     $("#run-select").addEventListener("change", (event) => load(event.target.value));
@@ -392,12 +438,12 @@ async function experimentsPage() {
     const defaultA = runs.find((r) => r.variant === "full_system_native" && r.scenario_id === "D5_emergency_braking" && r.seed === 105);
     const defaultB = runs.find((r) => r.variant === "safety_disabled_sim_only" && r.scenario_id === "D5_emergency_braking" && r.seed === 105);
     if (defaultA) a.value = defaultA.id; if (defaultB) b.value = defaultB.id;
-    $("#experiment-rows").innerHTML = runs.map((r) => `<tr><td>${safe(r.scenario_id)}</td><td>${r.seed}</td><td>${safe(r.evaluation_mode)}</td><td>${safe(r.variant)}</td><td>${safe(r.actual_execution_provenance.actual_execution_mode)}</td><td>${metric(r.metrics.collision_count, 1)}</td><td>${metric(r.metrics.min_ego_gt_clearance_m, 2, " m")}</td><td><a href="/simulator?id=${encodeURIComponent(r.id)}">Replay</a></td></tr>`).join("");
+    $("#experiment-rows").innerHTML = runs.map((r) => `<tr><td>${safe(r.scenario_id)}</td><td>${r.seed}</td><td>${safe(r.evaluation_mode)}</td><td>${safe(r.variant)}</td><td>${safe(r.actual_execution_provenance.actual_execution_mode)}</td><td>${metric(r.metrics.collision_count, 1)}</td><td>${metric(r.metrics.min_ego_gt_clearance_m, 2, " m")}</td><td><a href="${withBase("/simulator?id=" + encodeURIComponent(r.id))}">Replay</a></td></tr>`).join("");
     const showCompare = () => {
       const left = runs.find((r) => r.id === a.value); const right = runs.find((r) => r.id === b.value);
       if (!left || !right) return;
       const keys = ["collision_count", "collision_frames", "collision_episodes", "min_ego_gt_clearance_m", "min_ttc_s", "route_completion", "pos_rmse_m", "track_completeness", "ade_m", "fde_m", "safety_interventions", "wall_time_s"];
-      $("#compare-output").innerHTML = [left, right].map((r, i) => `<article class="metric-card"><span>${i ? "COMPARISON RUN" : "SELECTED RUN"} · ${safe(r.scenario_id)} · seed ${r.seed} · ${safe(r.evaluation_mode)}</span><strong>${safe(r.actual_execution_provenance.actual_execution_mode)}</strong><small>${safe(r.variant)} · ${safe(r.config_hash.slice(0, 14))}…</small><table class="scenario-table comparison"><tbody>${keys.map((k) => `<tr><td>${safe(k)}</td><td>${experimentMetric(r, k)}</td></tr>`).join("")}</tbody></table><a class="button-secondary" href="/simulator?id=${encodeURIComponent(r.id)}">Replay this run</a></article>`).join("");
+      $("#compare-output").innerHTML = [left, right].map((r, i) => `<article class="metric-card"><span>${i ? "COMPARISON RUN" : "SELECTED RUN"} · ${safe(r.scenario_id)} · seed ${r.seed} · ${safe(r.evaluation_mode)}</span><strong>${safe(r.actual_execution_provenance.actual_execution_mode)}</strong><small>${safe(r.variant)} · ${safe(r.config_hash.slice(0, 14))}…</small><table class="scenario-table comparison"><tbody>${keys.map((k) => `<tr><td>${safe(k)}</td><td>${experimentMetric(r, k)}</td></tr>`).join("")}</tbody></table><a class="button-secondary" href="${withBase("/simulator?id=" + encodeURIComponent(r.id))}">Replay this run</a></article>`).join("");
     };
     $("#compare-button").addEventListener("click", showCompare);
     showCompare();
@@ -413,11 +459,11 @@ function methodPage() {
     ["Error handling", "Missing artifacts return explicit HTTP errors; UI controls show loading and error states. The replay cache is limited to three runs."],
     ["Limitations", "No live simulation transport is connected. Traffic lights, signs, intersection infrastructure and new road users are not fabricated. Sensor data is synthetic and semantic labels derive from simulation truth."],
   ];
-  $("#app").innerHTML = `${header("method")}<main class="section"><div class="section-heading"><div><div class="eyebrow">Frontend architecture</div><h2>Presentation follows the recorded system.</h2></div><p>The browser visualizes outputs. Python remains the source of truth for simulation, autonomy decisions and evaluation metrics.</p></div><div class="method-grid">${methods.map(([title, body]) => `<article class="method-card"><h3>${safe(title)}</h3><p>${safe(body)}</p></article>`).join("")}</div><div class="research-warning">Current mode: recorded simulation replay. A live simulation is not available. Open-loop runs do not show active prediction, risk, planning, control or safety outputs.</div><div class="hero-actions"><a class="button-primary" href="/simulator">Open the replay</a><a class="button-secondary" href="/experiments">Inspect experiment data</a></div></main>${footer()}`;
+  $("#app").innerHTML = `${header("method")}<main class="section"><div class="section-heading"><div><div class="eyebrow">Frontend architecture</div><h2>Presentation follows the recorded system.</h2></div><p>The browser visualizes outputs. Python remains the source of truth for simulation, autonomy decisions and evaluation metrics.</p></div><div class="method-grid">${methods.map(([title, body]) => `<article class="method-card"><h3>${safe(title)}</h3><p>${safe(body)}</p></article>`).join("")}</div><div class="research-warning">Current mode: recorded simulation replay. A live simulation is not available. Open-loop runs do not show active prediction, risk, planning, control or safety outputs.</div><div class="hero-actions"><a class="button-primary" href="${withBase("/simulator")}">Open the replay</a><a class="button-secondary" href="${withBase("/experiments")}">Inspect experiment data</a></div></main>${footer()}`;
 }
 
 async function boot() {
-  const path = location.pathname;
+  const path = location.pathname.slice(BASE_PATH.length) || "/";
   if (path.startsWith("/simulator")) await simulator();
   else if (path.startsWith("/experiments")) await experimentsPage();
   else if (path.startsWith("/method")) methodPage();
