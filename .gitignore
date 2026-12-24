@@ -40,6 +40,7 @@ web/dist/
 # Keep historical artifacts locally; do not add hundreds of MB to Git history.
 /outputs/
 /artifacts/
+/deploy/site/
 
 # Secrets and local environment configuration
 .env
