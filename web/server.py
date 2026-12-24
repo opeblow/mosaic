@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import mimetypes
+import os
 from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -13,7 +14,11 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB_ROOT = Path(__file__).resolve().parent
-EVALUATION_ROOT = ROOT / "outputs" / "evaluations" / "autonomous_system_v1"
+EVALUATION_ROOT = Path(
+    os.environ.get(
+        "MOSAIC_EVALUATION_ROOT", str(ROOT / "outputs" / "evaluations" / "autonomous_system_v1")
+    )
+).expanduser().resolve()
 
 
 def experiment_key(record: dict[str, Any]) -> str:
@@ -224,8 +229,11 @@ class Handler(BaseHTTPRequestHandler):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Serve the local MOSAIC recorded replay frontend")
-    parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument(
+        "--host",
+        default=os.environ.get("MOSAIC_HOST", "0.0.0.0" if "PORT" in os.environ else "127.0.0.1"),
+    )
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))
     args = parser.parse_args()
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f"MOSAIC recorded-replay frontend: http://{args.host}:{args.port}")
