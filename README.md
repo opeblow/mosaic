@@ -117,7 +117,10 @@ mosaic/
 │   ├── workflows/
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── configs/scenarios/             # D1–D6 and S1–S2 YAML scenarios
-├── convex/                        # Convex schema and experiment functions
+├── convex/
+│   ├── _generated/                # Checked-in Convex TypeScript bindings
+│   ├── experiments.ts             # Experiment functions and validators
+│   └── schema.ts                  # Convex table definitions
 ├── cpp/
 │   ├── include/mosaic/            # Public C++ interfaces
 │   ├── src/                       # Geometry, collision, uncertainty, bindings
