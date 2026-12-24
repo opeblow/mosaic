@@ -1,5 +1,7 @@
 ﻿# MOSAIC
 
+> **Live site:** [https://opeblow.github.io/mosaic/](https://opeblow.github.io/mosaic/)
+
 **Multidimensional Autonomous Systems for Intelligent Control**  
 A simulation-first engineering research platform for making autonomous-system decisions inspectable.
 
