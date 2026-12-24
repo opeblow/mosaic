@@ -1,0 +1,47 @@
+schema_version: "1.0.0"
+scenario_id: "D4_temporary_occlusion_loss"
+name: "Temporary Occlusion and Reacquisition"
+description: "A passing bus briefly occludes a pedestrian; tests memory decay and reacquisition."
+seed: 104
+duration_s: 12.0
+dt_s: 0.1
+map:
+  type: "straight_two_lane"
+  length_m: 250.0
+  lane_width_m: 3.5
+ego:
+  id: "ego"
+  model: "bicycle"
+  start: { x_m: 10.0, y_m: 0.0, yaw_rad: 0.0, speed_m_s: 8.0 }
+  goal: { type: "reach_x", x_m: 110.0 }
+agents:
+  - id: "bus_passing"
+    type: "vehicle"
+    behavior: "constant_speed"
+    start: { x_m: 26.0, y_m: 0.0, yaw_rad: 0.0, speed_m_s: 14.0 }
+    length_m: 10.0
+    width_m: 2.5
+  - id: "ped_crossing"
+    type: "pedestrian"
+    behavior: "crossing"
+    start: { x_m: 44.0, y_m: -1.75, yaw_rad: 1.5707963267948966, speed_m_s: 0.8 }
+    length_m: 0.6
+    width_m: 0.6
+sensors:
+  - id: "lidar_top"
+    type: "lidar"
+    fov_deg: 360
+    range_m: 60
+    rate_hz: 10
+    noise: { range_std_m: 0.05, bearing_std_rad: 0.005, miss_probability: 0.01 }
+memory_enabled: true
+autonomy:
+  mode: "closed_loop"
+  prediction_model: "cv"
+  desired_speed_m_s: 8.0
+  safety_monitor_enabled: true
+memory:
+  max_occlusion_s: 3.0
+  confidence_decay_per_s: 0.25
+evaluation:
+  metrics: ["collision_count", "memory_occluded_frames", "memory_reacquisitions"]
