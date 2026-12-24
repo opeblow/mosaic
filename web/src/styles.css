@@ -455,5 +455,5 @@ html, body { background: #f7fbff; color: #153650; }
 .method-card h3 { color: #174569; }
 .method-card p { color: #5d768b; }
 .hero-accordion summary { color: #111820; font-size: clamp(19px, 1.6vw, 22px); font-weight: 560; }
-.hero-accordion details p { color: #111820; font-size: 14px; line-height: 1.7; max-width: 480px; }
+.hero-accordion details p { color: #075eb5; font-size: 14px; line-height: 1.7; max-width: 480px; }
 .experiments-link { font-weight: 700; }
