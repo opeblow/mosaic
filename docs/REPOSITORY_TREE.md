@@ -1,6 +1,6 @@
 # Repository tree
 
-Maintained source layout (generated files, local secrets, caches, build output, and experiment artifacts are omitted):
+Maintained source layout (local secrets, caches, and generated build output are omitted; the compressed recorded dataset is included for Pages export):
 
 ```text
 mosaic/
@@ -11,7 +11,8 @@ mosaic/
 │   ├── workflows/
 │   │   ├── python.yml
 │   │   ├── native.yml
-│   │   └── frontend.yml
+│   │   ├── frontend.yml
+│   │   └── pages.yml              # Static real-data site deployment
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── configs/scenarios/             # Eight scripted YAML scenarios (D1–D6, S1–S2)
 ├── convex/
@@ -24,6 +25,8 @@ mosaic/
 │   ├── src/                       # Geometry, collision, uncertainty, bindings
 │   └── tests/                     # Native unit tests
 ├── docs/                          # Architecture, evaluation, integrations, methods
+├── deploy/
+│   └── evaluation-data.tar.gz    # Compressed recorded campaign for Pages export
 ├── python/
 │   ├── mosaic_common/             # Contracts, geometry, logging, Convex, Sentry
 │   ├── mosaic_sim/                # Dynamics, environment, synthetic sensors
@@ -38,7 +41,8 @@ mosaic/
 │   ├── mosaic_safety/             # Independent monitor and fallback
 │   └── mosaic_eval/               # CLI, metrics, lifecycle, Daytona adapter
 ├── schemas/                       # Versioned JSON data contracts
-├── scripts/                       # Evaluation, schema, benchmark utilities
+├── scripts/                       # Evaluation, schema, benchmark, Pages export
+│   └── build_pages_site.py        # Generates static responses from real recordings
 ├── tests/
 │   ├── fixtures/                  # Small checked-in test data
 │   ├── python/                    # Unit, integration, and adapter tests
