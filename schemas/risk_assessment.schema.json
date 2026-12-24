@@ -1,0 +1,135 @@
+{
+  "$defs": {
+    "Diagnostics": {
+      "properties": {
+        "counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Counts",
+          "type": "object"
+        },
+        "health": {
+          "$ref": "#/$defs/HealthStatus",
+          "default": "OK"
+        },
+        "latency_ms": {
+          "default": 0.0,
+          "title": "Latency Ms",
+          "type": "number"
+        },
+        "module_name": {
+          "title": "Module Name",
+          "type": "string"
+        },
+        "numeric_metrics": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Numeric Metrics",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "module_name"
+      ],
+      "title": "Diagnostics",
+      "type": "object"
+    },
+    "HealthStatus": {
+      "enum": [
+        "OK",
+        "DEGRADED",
+        "FAILED"
+      ],
+      "title": "HealthStatus",
+      "type": "string"
+    }
+  },
+  "$id": "mosaic://schemas/risk_assessment.schema.json",
+  "properties": {
+    "contributing_factors": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Contributing Factors",
+      "type": "array"
+    },
+    "diagnostics": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Diagnostics"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "frame_id": {
+      "title": "Frame Id",
+      "type": "integer"
+    },
+    "max_risk": {
+      "title": "Max Risk",
+      "type": "number"
+    },
+    "min_separation_m": {
+      "title": "Min Separation M",
+      "type": "number"
+    },
+    "min_ttc_s": {
+      "title": "Min Ttc S",
+      "type": "number"
+    },
+    "near_miss_count": {
+      "default": 0,
+      "title": "Near Miss Count",
+      "type": "integer"
+    },
+    "per_object": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "number"
+        },
+        "type": "object"
+      },
+      "title": "Per Object",
+      "type": "object"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sensor_health": {
+      "$ref": "#/$defs/HealthStatus",
+      "default": "OK"
+    },
+    "timestamp_s": {
+      "title": "Timestamp S",
+      "type": "number"
+    }
+  },
+  "required": [
+    "run_id",
+    "frame_id",
+    "timestamp_s",
+    "min_ttc_s",
+    "min_separation_m",
+    "max_risk"
+  ],
+  "title": "RiskAssessment",
+  "type": "object"
+}
