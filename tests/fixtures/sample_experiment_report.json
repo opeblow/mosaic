@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "fixture_d1_seed_101",
+  "scenario_id": "D1_bus_occluded_pedestrian",
+  "seed": 101,
+  "config_hash": "fixture-config-hash",
+  "num_frames": 2,
+  "duration_s": 0.1,
+  "metrics": {
+    "collision_episodes": 0.0,
+    "pos_rmse_m": 0.12
+  },
+  "diagnostics": {},
+  "metadata": {
+    "scenario_name": "D1 bus occluded pedestrian",
+    "execution_provenance": {
+      "requested_native_mode": "python",
+      "actual_execution_mode": "python",
+      "native_operations_invoked": 0,
+      "python_operations_invoked": 1
+    }
+  },
+  "day2": {}
+}
