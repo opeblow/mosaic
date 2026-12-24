@@ -1,0 +1,47 @@
+schema_version: "1.0.0"
+scenario_id: "S2_lead_vehicle_brake"
+name: "Lead Vehicle Brake"
+description: "Ego follows a lead vehicle that performs abrupt braking; tests prediction, risk, planning, and fallback."
+seed: 42
+duration_s: 12.0
+dt_s: 0.1
+map:
+  type: "straight_two_lane"
+  length_m: 250.0
+  lane_width_m: 3.5
+ego:
+  id: "ego"
+  model: "bicycle"
+  start:
+    x_m: 10.0
+    y_m: 0.0
+    yaw_rad: 0.0
+    speed_m_s: 12.0
+  goal:
+    type: "reach_x"
+    x_m: 180.0
+agents:
+  - id: "lead_1"
+    type: "vehicle"
+    behavior: "scripted_brake"
+    start: { x_m: 35.0, y_m: 0.0, yaw_rad: 0.0, speed_m_s: 12.0 }
+    script:
+      - { at_s: 3.0, action: "decelerate_to", speed_m_s: 1.0, accel_m_s2: -4.0 }
+sensors:
+  - id: "cam_front"
+    type: "camera"
+    fov_deg: 90
+    range_m: 80
+    rate_hz: 10
+    noise: { range_m_std: 0.5, bearing_rad_std: 0.01, miss_prob: 0.02 }
+  - id: "lidar_top"
+    type: "lidar"
+    fov_deg: 360
+    range_m: 60
+    rate_hz: 10
+    noise: { range_m_std: 0.05, bearing_rad_std: 0.005, miss_prob: 0.01 }
+evaluation:
+  metrics: ["min_ttc", "min_distance", "collision_count", "fallback_count", "rmse_track"]
+  pass_criteria:
+    collision_count_max: 0
+    fallback_allowed: true
