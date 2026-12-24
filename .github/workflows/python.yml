@@ -27,4 +27,13 @@ jobs:
       - name: Ruff
         run: python -m ruff check .
       - name: Python tests
-        run: python -m pytest
+        shell: bash
+        run: |
+          set +e
+          python -m pytest -ra --tb=short 2>&1 | tee pytest.log
+          test_status=${PIPESTATUS[0]}
+          if [ "$test_status" -ne 0 ]; then
+            details=$(tail -n 80 pytest.log | tr '\n' ' ' | cut -c1-6000)
+            echo "::error title=pytest failure details::$details"
+          fi
+          exit "$test_status"
