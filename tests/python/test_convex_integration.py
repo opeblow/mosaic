@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import json
 from pathlib import Path
 from typing import Any
 
@@ -18,14 +19,7 @@ from mosaic_common.types import ExperimentReport
 from mosaic_eval.runner import VerticalSliceRunner
 
 ROOT = Path(__file__).resolve().parents[2]
-D1_REPORT = (
-    ROOT
-    / "outputs"
-    / "baselines"
-    / "day22_false_braking_v2"
-    / "D1_bus_occluded_pedestrian"
-    / "report.json"
-)
+D1_REPORT = ROOT / "tests" / "fixtures" / "sample_experiment_report.json"
 
 
 def sample_report() -> ExperimentReport:
@@ -38,6 +32,19 @@ def sample_report() -> ExperimentReport:
             "config_hash": "audit_test_config_hash_001",
         }
     )
+
+
+def sample_artifact_dir(tmp_path: Path) -> Path:
+    artifact_dir = tmp_path / "sample-artifacts"
+    artifact_dir.mkdir()
+    for name, content in (
+        ("report.json", D1_REPORT.read_text(encoding="utf-8")),
+        ("metadata.json", json.dumps({"fixture": True})),
+        ("run_log.jsonl", "{}\n"),
+        ("runtime_log.jsonl", "{}\n"),
+    ):
+        (artifact_dir / name).write_text(content, encoding="utf-8")
+    return artifact_dir
 
 
 class FakeConvexBackend:
@@ -352,7 +359,7 @@ def test_config_metric_persistence_and_retrieval(
     recorder: ExperimentRecorder, tmp_path: Path
 ) -> None:
     rep = sample_report()
-    d1_dir = D1_REPORT.parent
+    d1_dir = sample_artifact_dir(tmp_path)
     result = recorder.record_experiment(
         rep,
         d1_dir,
@@ -444,14 +451,14 @@ def test_simulation_regression_without_convex(
     assert (tmp_path / "report.json").is_file()
 
 
-def test_live_convex_persistence_if_available() -> None:
+def test_live_convex_persistence_if_available(tmp_path: Path) -> None:
     rec = ExperimentRecorder()
     if not rec.client.is_available():
         pytest.skip("no live Convex backend available (expected without CONVEX_URL)")
     rep = sample_report()
     res = rec.record_experiment(
         rep,
-        D1_REPORT.parent,
+        sample_artifact_dir(tmp_path),
         {"scenario_id": rep.scenario_id, "seed": rep.seed, "config_hash": rep.config_hash},
         timestamp_ms=1000,
     )
@@ -484,7 +491,7 @@ def test_interrupted_status_and_terminal_preservation(
     assert late["existingStatus"] == "interrupted"
     result = recorder.record_experiment(
         rep,
-        D1_REPORT.parent,
+        sample_artifact_dir(tmp_path),
         {"scenario_id": rep.scenario_id, "seed": rep.seed, "config_hash": rep.config_hash},
         timestamp_ms=1400,
     )
