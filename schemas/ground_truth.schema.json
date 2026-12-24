@@ -1,0 +1,219 @@
+{
+  "$defs": {
+    "GroundTruthObject": {
+      "properties": {
+        "behavior": {
+          "default": "constant_speed",
+          "title": "Behavior",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "object_class": {
+          "$ref": "#/$defs/ObjectClass"
+        },
+        "pose": {
+          "$ref": "#/$defs/Pose2D"
+        },
+        "shape": {
+          "$ref": "#/$defs/ObjectShape"
+        },
+        "speed_m_s": {
+          "title": "Speed M S",
+          "type": "number"
+        },
+        "velocity": {
+          "$ref": "#/$defs/Velocity2D"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "object_class",
+        "pose",
+        "velocity",
+        "speed_m_s",
+        "shape"
+      ],
+      "title": "GroundTruthObject",
+      "type": "object"
+    },
+    "ObjectClass": {
+      "enum": [
+        "ego",
+        "vehicle",
+        "pedestrian"
+      ],
+      "title": "ObjectClass",
+      "type": "string"
+    },
+    "ObjectShape": {
+      "properties": {
+        "height_m": {
+          "default": 1.5,
+          "title": "Height M",
+          "type": "number"
+        },
+        "length_m": {
+          "default": 4.5,
+          "title": "Length M",
+          "type": "number"
+        },
+        "width_m": {
+          "default": 2.0,
+          "title": "Width M",
+          "type": "number"
+        }
+      },
+      "title": "ObjectShape",
+      "type": "object"
+    },
+    "Pose2D": {
+      "properties": {
+        "x_m": {
+          "title": "X M",
+          "type": "number"
+        },
+        "y_m": {
+          "title": "Y M",
+          "type": "number"
+        },
+        "yaw_rad": {
+          "default": 0.0,
+          "title": "Yaw Rad",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x_m",
+        "y_m"
+      ],
+      "title": "Pose2D",
+      "type": "object"
+    },
+    "SimEvent": {
+      "properties": {
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        },
+        "timestamp_s": {
+          "title": "Timestamp S",
+          "type": "number"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "timestamp_s"
+      ],
+      "title": "SimEvent",
+      "type": "object"
+    },
+    "VehicleState": {
+      "properties": {
+        "accel_m_s2": {
+          "default": 0.0,
+          "title": "Accel M S2",
+          "type": "number"
+        },
+        "pose": {
+          "$ref": "#/$defs/Pose2D"
+        },
+        "speed_m_s": {
+          "default": 0.0,
+          "title": "Speed M S",
+          "type": "number"
+        },
+        "steer_rad": {
+          "default": 0.0,
+          "title": "Steer Rad",
+          "type": "number"
+        }
+      },
+      "required": [
+        "pose"
+      ],
+      "title": "VehicleState",
+      "type": "object"
+    },
+    "Velocity2D": {
+      "properties": {
+        "vx_m_s": {
+          "title": "Vx M S",
+          "type": "number"
+        },
+        "vy_m_s": {
+          "title": "Vy M S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "vx_m_s",
+        "vy_m_s"
+      ],
+      "title": "Velocity2D",
+      "type": "object"
+    }
+  },
+  "$id": "mosaic://schemas/ground_truth.schema.json",
+  "properties": {
+    "coordinate_frame": {
+      "default": "world_enu",
+      "title": "Coordinate Frame",
+      "type": "string"
+    },
+    "ego": {
+      "$ref": "#/$defs/VehicleState"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/SimEvent"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "frame_id": {
+      "title": "Frame Id",
+      "type": "integer"
+    },
+    "objects": {
+      "items": {
+        "$ref": "#/$defs/GroundTruthObject"
+      },
+      "title": "Objects",
+      "type": "array"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "timestamp_s": {
+      "title": "Timestamp S",
+      "type": "number"
+    }
+  },
+  "required": [
+    "run_id",
+    "frame_id",
+    "timestamp_s",
+    "ego"
+  ],
+  "title": "GroundTruthState",
+  "type": "object"
+}
