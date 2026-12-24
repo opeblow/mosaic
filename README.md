@@ -142,6 +142,7 @@ mosaic/
 ├── schemas/                       # JSON contracts
 ├── scripts/                       # Evaluation, schema, and benchmark utilities
 ├── tests/
+│   ├── fixtures/                  # Small checked-in test data
 │   ├── python/                    # Unit and integration-level Python tests
 │   └── integration/               # Vertical-slice tests
 ├── web/
