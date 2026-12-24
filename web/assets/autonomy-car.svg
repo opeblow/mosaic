@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <radialGradient id="blue-halo"><stop stop-color="#087bd7" stop-opacity=".5"/><stop offset=".52" stop-color="#00396f" stop-opacity=".28"/><stop offset="1" stop-color="#f5faff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="car-body" x1="400" y1="450" x2="1330" y2="720" gradientUnits="userSpaceOnUse"><stop stop-color="#eaf6ff"/><stop offset=".36" stop-color="#1468b5"/><stop offset=".7" stop-color="#7cbcf0"/><stop offset="1" stop-color="#cbe7ff"/></linearGradient>
+    <linearGradient id="glass" x1="800" y1="320" x2="840" y2="520" gradientUnits="userSpaceOnUse"><stop stop-color="#6fb4e9"/><stop offset="1" stop-color="#d8efff"/></linearGradient>
+    <linearGradient id="electric" x1="315" y1="540" x2="1420" y2="690" gradientUnits="userSpaceOnUse"><stop stop-color="#05aaff"/><stop offset=".48" stop-color="#1475ff"/><stop offset="1" stop-color="#00caff"/></linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="13" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="48"/></filter>
+  </defs>
+  <path fill="#f5faff" d="M0 0h1600v1000H0z"/>
+  <ellipse cx="780" cy="575" rx="710" ry="410" fill="url(#blue-halo)"/>
+  <ellipse cx="790" cy="650" rx="440" ry="140" fill="#087bd7" opacity=".18" filter="url(#soft)"/>
+  <path stroke="#006bb9" stroke-opacity=".26" d="M0 850h1600M0 890h1600M0 940h1600M0 990h1600"/>
+  <g stroke="#0785df" stroke-opacity=".28">
+    <path d="m800 640-800 360M800 640 180 1000M800 640 440 1000M800 640 670 1000M800 640v360M800 640l230 360M800 640l470 360M800 640l800 360"/>
+  </g>
+  <path d="M225 647c29-42 73-70 126-82l204-45 198-176c40-35 91-54 144-54h207c83 0 149 35 196 94l100 125 121 54c42 19 69 60 69 106v63H196v-22c0-25 10-47 29-63Z" fill="url(#car-body)" stroke="#087cda" stroke-width="4"/>
+  <path d="m555 516 187-165c31-27 71-42 112-42h236c55 0 102 23 138 65l111 135-784 7Z" fill="url(#glass)" stroke="#1498ff" stroke-width="3"/>
+  <path d="m790 314-51 202m355-207 55 209m-365-100 412 1" stroke="#1479c8" stroke-opacity=".72" stroke-width="2"/>
+  <path d="M307 588 531 540l83-13m695 9 179 70" stroke="#55c7ff" stroke-opacity=".86" stroke-width="3"/>
+  <path d="m250 623 227-56 75 3-107 39-177 39Zm1022-86 117 45 76 46-154-46-65-40Z" fill="#18adff" opacity=".88" filter="url(#glow)"/>
+  <path d="m250 623 227-56 75 3-107 39-177 39Zm1022-86 117 45 76 46-154-46-65-40Z" fill="#c3f5ff"/>
+  <path d="M208 690c277 52 829 60 1297-8" stroke="url(#electric)" stroke-width="8" filter="url(#glow)"/>
+  <path d="M230 701c305 40 833 47 1248-8" stroke="#61d9ff" stroke-width="2"/>
+  <path d="m597 712 66-5-40 60H554zm602-4 66-9 48 62h-47z" fill="#b4dcff" stroke="#1479c8" stroke-width="3"/>
+  <ellipse cx="473" cy="731" rx="93" ry="126" fill="#d9efff" stroke="#0c72b5" stroke-width="8"/>
+  <ellipse cx="473" cy="731" rx="49" ry="76" fill="#8dc9f4" stroke="#38baff" stroke-opacity=".9" stroke-width="5"/>
+  <ellipse cx="473" cy="731" rx="16" ry="26" fill="#1a9de6"/>
+  <ellipse cx="1252" cy="724" rx="89" ry="120" fill="#d9efff" stroke="#0c72b5" stroke-width="8"/>
+  <ellipse cx="1252" cy="724" rx="46" ry="73" fill="#8dc9f4" stroke="#38baff" stroke-opacity=".9" stroke-width="5"/>
+  <ellipse cx="1252" cy="724" rx="15" ry="25" fill="#1a9de6"/>
+  <path d="M331 521c11-63 47-113 110-149m533-92 191 4" stroke="#24b4ff" stroke-width="2" stroke-dasharray="4 10" opacity=".9"/>
+  <g fill="#85dfff" font-family="monospace" font-size="15" letter-spacing="2"><text x="102" y="175">AUTONOMOUS VISION / LIVE REPLAY</text><text x="1170" y="175">SENSOR FIELD  &#183;  360&#176;</text></g>
+  <g stroke="#4ac8ff" stroke-width="2" opacity=".85"><path d="M147 201h198m-198 9h111M1310 201h190m-190 9h98"/></g>
+  <path fill="#f5faff" fill-opacity=".12" d="M0 0h1600v1000H0z"/>
+</svg>
