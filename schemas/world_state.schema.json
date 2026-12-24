@@ -1,0 +1,348 @@
+{
+  "$defs": {
+    "Diagnostics": {
+      "properties": {
+        "counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Counts",
+          "type": "object"
+        },
+        "health": {
+          "$ref": "#/$defs/HealthStatus",
+          "default": "OK"
+        },
+        "latency_ms": {
+          "default": 0.0,
+          "title": "Latency Ms",
+          "type": "number"
+        },
+        "module_name": {
+          "title": "Module Name",
+          "type": "string"
+        },
+        "numeric_metrics": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Numeric Metrics",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "module_name"
+      ],
+      "title": "Diagnostics",
+      "type": "object"
+    },
+    "EgoOdometry": {
+      "description": "Ego's own state estimate; never contains other agents' ground truth.",
+      "properties": {
+        "accel_m_s2": {
+          "default": 0.0,
+          "title": "Accel M S2",
+          "type": "number"
+        },
+        "frame_id": {
+          "title": "Frame Id",
+          "type": "integer"
+        },
+        "pose": {
+          "$ref": "#/$defs/Pose2D"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "speed_m_s": {
+          "title": "Speed M S",
+          "type": "number"
+        },
+        "steer_rad": {
+          "default": 0.0,
+          "title": "Steer Rad",
+          "type": "number"
+        },
+        "timestamp_s": {
+          "title": "Timestamp S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "run_id",
+        "frame_id",
+        "timestamp_s",
+        "pose",
+        "speed_m_s"
+      ],
+      "title": "EgoOdometry",
+      "type": "object"
+    },
+    "HealthStatus": {
+      "enum": [
+        "OK",
+        "DEGRADED",
+        "FAILED"
+      ],
+      "title": "HealthStatus",
+      "type": "string"
+    },
+    "ObjectClass": {
+      "enum": [
+        "ego",
+        "vehicle",
+        "pedestrian"
+      ],
+      "title": "ObjectClass",
+      "type": "string"
+    },
+    "Pose2D": {
+      "properties": {
+        "x_m": {
+          "title": "X M",
+          "type": "number"
+        },
+        "y_m": {
+          "title": "Y M",
+          "type": "number"
+        },
+        "yaw_rad": {
+          "default": 0.0,
+          "title": "Yaw Rad",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x_m",
+        "y_m"
+      ],
+      "title": "Pose2D",
+      "type": "object"
+    },
+    "WorldObject": {
+      "properties": {
+        "accel_xy_m_s2": {
+          "default": [
+            0.0,
+            0.0
+          ],
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Accel Xy M S2",
+          "type": "array"
+        },
+        "class_confidence": {
+          "title": "Class Confidence",
+          "type": "number"
+        },
+        "class_label": {
+          "$ref": "#/$defs/ObjectClass"
+        },
+        "confidence": {
+          "default": 1.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "covariance": {
+          "items": {
+            "maxItems": 4,
+            "minItems": 4,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Covariance",
+          "type": "array"
+        },
+        "freshness_s": {
+          "default": 0.0,
+          "title": "Freshness S",
+          "type": "number"
+        },
+        "heading_rad": {
+          "default": 0.0,
+          "title": "Heading Rad",
+          "type": "number"
+        },
+        "information_source": {
+          "default": "observation",
+          "enum": [
+            "observation",
+            "prediction",
+            "memory"
+          ],
+          "title": "Information Source",
+          "type": "string"
+        },
+        "last_observation_s": {
+          "title": "Last Observation S",
+          "type": "number"
+        },
+        "last_update_s": {
+          "title": "Last Update S",
+          "type": "number"
+        },
+        "length_m": {
+          "default": 4.5,
+          "title": "Length M",
+          "type": "number"
+        },
+        "occlusion_probability": {
+          "default": 0.0,
+          "title": "Occlusion Probability",
+          "type": "number"
+        },
+        "source_track_id": {
+          "title": "Source Track Id",
+          "type": "string"
+        },
+        "stable_id": {
+          "title": "Stable Id",
+          "type": "string"
+        },
+        "state_mean": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "State Mean",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/WorldObjectStatus",
+          "default": "observed"
+        },
+        "width_m": {
+          "default": 2.0,
+          "title": "Width M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "stable_id",
+        "source_track_id",
+        "class_label",
+        "class_confidence",
+        "state_mean",
+        "covariance",
+        "last_observation_s",
+        "last_update_s"
+      ],
+      "title": "WorldObject",
+      "type": "object"
+    },
+    "WorldObjectStatus": {
+      "enum": [
+        "observed",
+        "predicted",
+        "occluded",
+        "lost",
+        "expired"
+      ],
+      "title": "WorldObjectStatus",
+      "type": "string"
+    }
+  },
+  "$id": "mosaic://schemas/world_state.schema.json",
+  "properties": {
+    "coordinate_frame": {
+      "default": "world_enu",
+      "title": "Coordinate Frame",
+      "type": "string"
+    },
+    "diagnostics": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Diagnostics"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "ego": {
+      "$ref": "#/$defs/EgoOdometry"
+    },
+    "frame_id": {
+      "title": "Frame Id",
+      "type": "integer"
+    },
+    "objects": {
+      "items": {
+        "$ref": "#/$defs/WorldObject"
+      },
+      "title": "Objects",
+      "type": "array"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "timestamp_s": {
+      "title": "Timestamp S",
+      "type": "number"
+    },
+    "transitions": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Transitions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "frame_id",
+    "timestamp_s",
+    "ego"
+  ],
+  "title": "WorldState",
+  "type": "object"
+}
