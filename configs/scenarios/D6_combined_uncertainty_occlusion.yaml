@@ -1,0 +1,64 @@
+schema_version: "1.0.0"
+scenario_id: "D6_combined_uncertainty_occlusion"
+name: "Combined Uncertainty and Occlusion"
+description: "Sensor degradation plus bus occlusion plus braking lead; tests combined risk and fail-closed."
+seed: 106
+duration_s: 12.0
+dt_s: 0.1
+map:
+  type: "straight_two_lane"
+  length_m: 250.0
+  lane_width_m: 3.5
+ego:
+  id: "ego"
+  model: "bicycle"
+  start: { x_m: 10.0, y_m: 0.0, yaw_rad: 0.0, speed_m_s: 12.0 }
+  goal: { type: "reach_x", x_m: 120.0 }
+agents:
+  - id: "bus_1"
+    type: "vehicle"
+    behavior: "constant_speed"
+    start: { x_m: 24.0, y_m: 0.0, yaw_rad: 0.0, speed_m_s: 12.0 }
+    length_m: 10.0
+    width_m: 2.5
+  - id: "ped_1"
+    type: "pedestrian"
+    behavior: "crossing"
+    start: { x_m: 44.0, y_m: -1.7, yaw_rad: 1.5707963267948966, speed_m_s: 1.0 }
+    length_m: 0.6
+    width_m: 0.6
+sensors:
+  - id: "cam_front"
+    type: "camera"
+    fov_deg: 90
+    range_m: 80
+    rate_hz: 10
+    noise:
+      range_std_m: 0.5
+      bearing_std_rad: 0.01
+      miss_probability: 0.02
+      degrade_after_s: 2.0
+      degrade_miss_probability: 0.8
+      degrade_range_std_m: 2.0
+  - id: "lidar_top"
+    type: "lidar"
+    fov_deg: 360
+    range_m: 60
+    rate_hz: 10
+    noise:
+      range_std_m: 0.05
+      bearing_std_rad: 0.005
+      miss_probability: 0.01
+      degrade_after_s: 2.0
+      degrade_miss_probability: 0.8
+      degrade_range_std_m: 1.0
+memory_enabled: true
+autonomy:
+  mode: "closed_loop"
+  prediction_model: "lane_following"
+  desired_speed_m_s: 12.0
+  safety_monitor_enabled: true
+risk:
+  uncertainty_inflation_k: 3.0
+evaluation:
+  metrics: ["collision_count", "min_ttc", "min_separation_m", "safety_interventions"]
