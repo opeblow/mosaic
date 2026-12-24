@@ -1,0 +1,21 @@
+{
+  "name": "mosaic-convex-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MOSAIC Convex backend for experiment persistence",
+  "scripts": {
+    "convex:dev": "convex dev",
+    "convex:deploy": "convex deploy",
+    "typecheck": "tsc --noEmit -p convex/tsconfig.json",
+    "test:convex": "vitest run --config vitest.config.mts"
+  },
+  "dependencies": {
+    "convex": "^1.52.0"
+  },
+  "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
+    "convex-test": "^0.0.76",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  }
+}
