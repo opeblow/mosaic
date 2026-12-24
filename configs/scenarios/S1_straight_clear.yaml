@@ -1,0 +1,39 @@
+schema_version: "1.0.0"
+scenario_id: "S1_straight_clear"
+name: "Straight Clear"
+description: "Ego and a single lead vehicle at constant speed in sensor range; baseline tracking sanity scenario."
+seed: 42
+duration_s: 10.0
+dt_s: 0.1
+map:
+  type: "straight_two_lane"
+  length_m: 250.0
+  lane_width_m: 3.5
+ego:
+  id: "ego"
+  model: "bicycle"
+  start: { x_m: 10.0, y_m: 0.0, yaw_rad: 0.0, speed_m_s: 12.0 }
+  goal: { type: "reach_x", x_m: 130.0 }
+agents:
+  - id: "lead_1"
+    type: "vehicle"
+    behavior: "constant_speed"
+    start: { x_m: 30.0, y_m: 0.0, yaw_rad: 0.0, speed_m_s: 12.0 }
+sensors:
+  - id: "cam_front"
+    type: "camera"
+    fov_deg: 90
+    range_m: 80
+    rate_hz: 10
+    noise: { range_std_m: 0.5, bearing_rad_std: 0.01, miss_probability: 0.02 }
+  - id: "lidar_top"
+    type: "lidar"
+    fov_deg: 360
+    range_m: 60
+    rate_hz: 10
+    noise: { range_std_m: 0.05, bearing_rad_std: 0.005, miss_probability: 0.01 }
+evaluation:
+  metrics: ["pos_rmse_m", "id_switches", "false_tracks", "missed_objects", "mean_tick_ms"]
+  pass_criteria:
+    pos_rmse_m_max: 0.4
+    id_switches_max: 0
