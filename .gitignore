@@ -35,7 +35,6 @@ web/dist/
 
 # Convex local state and generated client files
 .convex/
-convex/_generated/
 
 # Local experiment outputs are reproducible and remain on the workstation.
 # Keep historical artifacts locally; do not add hundreds of MB to Git history.
