@@ -189,7 +189,7 @@ button { color: inherit; }
 
 /* Cinematic freight landing composition based on the supplied references. */
 .hero-cinematic { min-height: min(860px, calc(100vh - 76px)); height: max(720px, calc(100vh - 76px)); padding: clamp(42px, 5vw, 76px) clamp(24px, 5vw, 84px) 32px; position: relative; isolation: isolate; overflow: hidden; display: flex; }
-.hero-image { position: absolute; z-index: -2; inset: 0; background: #292b2c url("/assets/freight-hero.svg") center 56% / cover no-repeat; }
+.hero-image { position: absolute; z-index: -2; inset: 0; background: #292b2c url("../assets/freight-hero.svg") center 56% / cover no-repeat; }
 .hero-cinematic::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(10,12,13,.77), rgba(10,12,13,.26) 54%, rgba(10,12,13,.25)), linear-gradient(0deg, rgba(8,10,11,.92), transparent 30%, rgba(8,10,11,.15)); }
 .hero-grid { width: 100%; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
 .hero-cinematic .hero-copy { max-width: 650px; padding: 0; margin-top: clamp(10px, 4vh, 54px); }
@@ -223,7 +223,7 @@ button { color: inherit; }
 .hero-bottom-copy { margin: 0; color: #e2e0da; font-size: 14px; line-height: 1.6; max-width: 350px; text-shadow: 0 1px 8px #111; }
 .hero-source { position: absolute; bottom: -23px; right: 0; color: #bbb9b2; font: 8px ui-monospace, monospace; letter-spacing: .06em; }
 .hero-benefits { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(34px, 6vw, 90px); align-items: center; min-height: 700px; padding-block: clamp(70px, 9vw, 130px); }
-.benefit-art { min-height: 520px; height: 100%; position: relative; display: flex; align-items: flex-end; padding: 35px; overflow: hidden; background: #1d2021 url("/assets/freight-hero.svg") 60% 52% / cover no-repeat; }
+.benefit-art { min-height: 520px; height: 100%; position: relative; display: flex; align-items: flex-end; padding: 35px; overflow: hidden; background: #1d2021 url("../assets/freight-hero.svg") 60% 52% / cover no-repeat; }
 .benefit-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,10,11,.9), transparent 75%), linear-gradient(90deg, rgba(8,10,11,.35), transparent); }
 .benefit-art-copy { position: relative; z-index: 1; max-width: 460px; }
 .benefit-art-copy h2 { margin: 14px 0 0; font-size: clamp(38px, 4vw, 60px); line-height: .98; letter-spacing: -.06em; font-weight: 450; }
@@ -271,7 +271,7 @@ button { color: inherit; }
 
 /* Blue autonomous-car landing reference. */
 .hero-cinematic { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(430px, .92fr); height: min(850px, calc(100vh - 76px)); min-height: 700px; padding: 0; position: relative; overflow: hidden; isolation: isolate; background: #030609; }
-.hero-cinematic .hero-image { grid-column: 1; grid-row: 1; position: relative; z-index: 0; width: 100%; height: 100%; background: #030609 url("/assets/autonomy-car.svg") 48% center / cover no-repeat; }
+.hero-cinematic .hero-image { grid-column: 1; grid-row: 1; position: relative; z-index: 0; width: 100%; height: 100%; background: #030609 url("../assets/autonomy-car.svg") 48% center / cover no-repeat; }
 .hero-cinematic .hero-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 60%, #030609 100%), linear-gradient(0deg, rgba(2,6,9,.48), transparent 28%); }
 .hero-cinematic .hero-data { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
 .hero-cinematic .hero-runline { top: 24px; right: auto; left: 26px; border-color: rgba(46,157,242,.42); background: rgba(3,10,17,.76); }
@@ -457,3 +457,75 @@ html, body { background: #f7fbff; color: #153650; }
 .hero-accordion summary { color: #111820; font-size: clamp(19px, 1.6vw, 22px); font-weight: 560; }
 .hero-accordion details p { color: #075eb5; font-size: 14px; line-height: 1.7; max-width: 480px; }
 .experiments-link { font-weight: 700; }
+
+/* Responsive navigation, replay controls, and comparison cards. */
+.nav-menu { position: relative; }
+.nav-menu > summary { display: none; }
+.metric-card { min-width: 0; max-width: 100%; overflow-x: auto; }
+.experiment-grid { min-width: 0; }
+.hero-cinematic .hero-accordion details p { color: #075eb5; text-shadow: none; }
+@media (max-width: 1000px) {
+  .nav-menu > summary {
+    display: flex;
+    min-width: 64px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    border: 1px solid #c6d9e8;
+    border-radius: 3px;
+    background: #f6faff;
+    color: #145b9d;
+    cursor: pointer;
+    font: 600 12px/1 Inter, "Segoe UI", sans-serif;
+    list-style: none;
+  }
+  .nav-menu > summary::-webkit-details-marker { display: none; }
+  .nav-menu > .nav { display: none; }
+  .nav-menu[open] > .nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 10;
+    display: flex;
+    width: min(248px, calc(100vw - 28px));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px;
+    border: 1px solid #d0dfeb;
+    border-radius: 5px;
+    background: #fff;
+    box-shadow: 0 14px 34px rgba(20, 57, 88, .18);
+  }
+  .nav-menu[open] > .nav a,
+  .nav-menu[open] > .nav .nav-cta {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    color: #31536d;
+    font-size: 13px;
+  }
+  .nav-menu[open] > .nav .nav-cta { color: #075fc9; font-weight: 700; }
+  .nav-menu[open] > .nav a:hover,
+  .nav-menu[open] > .nav a[aria-current="page"] { background: #edf6ff; color: #075fc9; }
+  .hero-cinematic .hero-stats { width: auto; }
+  .hero-cinematic .hero-stats div { min-width: 0; padding-inline: 6px; }
+  .hero-cinematic .hero-stats span { font-size: 8px; line-height: 1.25; }
+  .sim-controls-top .select-control { min-height: 44px; }
+  .play-button { width: 44px; height: 44px; font-size: 10px; }
+  .speed-select { min-height: 44px; padding: 0 9px; }
+  .timeline input[type="range"] { min-height: 44px; }
+  .toggle { min-height: 44px; padding: 0 4px; font-size: 10px; }
+  .toggle input { width: 18px; height: 18px; }
+  .object-button { min-height: 44px; padding: 9px 10px; font-size: 11px; }
+  .metric-card { overflow-x: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
