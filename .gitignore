@@ -41,6 +41,7 @@ web/dist/
 /outputs/
 /artifacts/
 /deploy/site/
+/demo-film/
 
 # Secrets and local environment configuration
 .env

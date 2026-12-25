@@ -21,6 +21,12 @@ MOSAIC studies how a small autonomous-driving stack moves from synthetic sensor 
 
 > **Research software:** MOSAIC is not a production vehicle controller. All reported driving results come from scripted simulation scenarios with synthetic sensors. They do not establish public-road performance or safety.
 
+## Demo video
+
+[![MOSAIC product reveal demo](https://img.youtube.com/vi/fDmquBuUEvU/maxresdefault.jpg)](https://youtu.be/fDmquBuUEvU)
+
+https://youtu.be/fDmquBuUEvU
+
 ## Table of contents
 
 - [At a glance](#at-a-glance)
