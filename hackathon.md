@@ -2,24 +2,24 @@
 
 - **Project:** MOSAIC
 - **Event:** Build Break
-- **What it does:** Headless Python simulation + evaluation stack for a 2D autonomous-driving vertical slice with tracking, world model, prediction, risk, planning, control, and safety monitoring.
-- **Live app:** not deployed
-- **Repo:** none
-- **Frontend:** not deployed
-- **Convex deployment:** local anonymous backend verified (`http://127.0.0.1:3210`); hosted cloud not deployed
+- **What it does:** Simulation-first autonomous-systems research platform that makes perception-to-planning decisions inspectable through deterministic replay and auditable artifacts.
+- **Live app:** https://opeblow.github.io/mosaic/
+- **Repo:** https://github.com/opeblow/mosaic
+- **Frontend:** Other
+- **Convex deployment:** unknown
 - **Components:** none
-- **Partner stack:** Sentry official Python SDK integrated/tested locally (remote delivery pending DSN); Daytona v2 optional adapter integrated/fake-transport tested (real remote execution pending credentials/SDK)
-- **Convex features:** 7-table backend, validated queries/mutations/action, idempotent experiment persistence, terminal lifecycle guards
+- **Partner stack:** convex, daytona, sentry
+- **Convex features:** schema, tables, indexes, queries, mutations, actions
 - **Auth:** none
 - **AI models:** none
 - **Started:** 2026-12-22T08:28:12Z
-- **Last updated:** 2026-12-24T13:10:00Z
+- **Last updated:** 2026-12-25T11:03:11Z
 
 ## Partner evidence
 
-- Convex: local anonymous deployment verified (`http://127.0.0.1:3210`), 7-table backend, D1-D6 real CLI persistence/retrieval, idempotency, interrupted terminal guard; hosted cloud not deployed.
-- Sentry: official `sentry-sdk` `3.1.0` integrated and SDK-level in-memory transport verified; remote delivery pending valid `SENTRY_DSN`.
-- Daytona: official v2 API docs audited and optional adapter implemented with 6 fake-transport unit tests; real remote sandbox execution NOT verified (no credentials, SDK not installed).
+- **Convex:** 7-table experiment schema with indexes, validated queries/mutations/action, idempotent persistence, and terminal lifecycle guards (`convex/schema.ts`, `convex/experiments.ts`, `python/mosaic_common/convex_client.py`). Verified against a local anonymous Convex backend; hosted cloud not deployed.
+- **Daytona:** optional, off-by-default remote sandbox runner that transfers allowlisted source, installs dependencies, executes scenarios, and retrieves/validates artifacts (`python/mosaic_eval/daytona_runner.py`, `pyproject.toml`). Fake-transport tests pass; real remote execution unverified without credentials.
+- **Sentry:** optional, off-by-default Python SDK exception reporting with DSN validation, `before_send` scrubbing, and allowlisted context (`python/mosaic_common/observability.py`, `pyproject.toml`). Local SDK event construction verified; remote delivery unverified without a DSN.
 
 ## Log
 
@@ -60,4 +60,10 @@ Day 3E Daytona remote execution adapter (actual, fake-transport verified; real r
 
 ### 2026-12-24 - Day 4B autonomous-system evaluation
 
-Executed 65 local simulation runs: five seeds on each existing S1/S2 and D1-D6 scenario, plus five-seed paired memory, prediction, fusion, safety-disabled simulation-only, and Python/native comparisons. All 30 closed-loop baseline runs completed without recorded collisions; open-loop S2 had 10 collision events/frames per run. In paired D5 safety-disabled runs, all five collided (mean 20.4 events/frames) while the safety-enabled paired runs recorded zero. Native/Python D5 metric dictionaries matched per seed; paired median end-to-end speedup was 2.90x. Results, per-run artifacts, matrices, failure evidence and figures: `docs/AUTONOMOUS_SYSTEM_EVALUATION.md` and `outputs/evaluations/autonomous_system_v1/`. Synthetic sensors and GT-derived labels do not validate real-world perception.
+Executed 65 local simulation runs: five seeds on each existing S1/S2 and D1-D6 scenario, plus five-seed paired memory, prediction, fusion, safety-disabled simulation-only, and Python/native comparisons. All 30 closed-loop baseline runs completed without recorded collisions; open-loop S2 had 10 collision events/frames per run. In paired D5 safety-disabled runs, all five collided (mean 20.4 events/frames) while the safety-enabled paired runs recorded zero. Native/Python D5 metric dictionaries matched per seed; paired median end-to-end speedup was 2.90x. Results, per-run artifacts, matrices, failure evidence and figures: `docs/AUTONOMOUS_SYSTEM_EVALUATION.md` and `outputs/evaluations/autonomous_system_v1/`.
+
+### 2026-12-24 - 24222a2
+Published the read-only recorded replay at https://opeblow.github.io/mosaic/ via `.github/workflows/pages.yml` and `scripts/build_pages_site.py`. Bundled the 65-run public campaign into `deploy/evaluation-data.tar.gz` and generated static landing, experiment, and replay JSON from those real recordings; documented the deployment in `docs/PRODUCTION_DEPLOYMENT_READINESS.md` and viewport checks in `docs/MOBILE_RESPONSIVENESS_AUDIT.md`. No live vehicle or cloud control is claimed.
+
+### 2026-12-25 - c6c09e7
+Added the 2:56 product-reveal film link to `README.md` and ignored local film production output (`/demo-film/`). The film uses authentic replay captures and the audited 65-run campaign; the creative brief is `docs/DEMO_FILM_CREATIVE_BRIEF.md`.

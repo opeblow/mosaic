@@ -27,8 +27,17 @@ MOSAIC studies how a small autonomous-driving stack moves from synthetic sensor 
 
 https://youtu.be/fDmquBuUEvU
 
+## Submission tour
+
+- **Live replay:** [https://opeblow.github.io/mosaic/](https://opeblow.github.io/mosaic/) — landing, `/simulator`, `/experiments`, `/method`, backed by 65 recorded runs.
+- **Build log:** [`hackathon.md`](hackathon.md) — chronological, evidence-based development log and partner stack.
+- **Evaluation campaign:** [`docs/AUTONOMOUS_SYSTEM_EVALUATION.md`](docs/AUTONOMOUS_SYSTEM_EVALUATION.md) and [`docs/NATIVE_EQUIVALENCE.md`](docs/NATIVE_EQUIVALENCE.md).
+- **Partner code:** Convex (`convex/schema.ts`, `convex/experiments.ts`, `python/mosaic_common/convex_client.py`), Daytona (`python/mosaic_eval/daytona_runner.py`), Sentry (`python/mosaic_common/observability.py`).
+- **Verification:** `python -m pytest`, `python -m ruff check .`, `npm run typecheck`, and `ctest --test-dir cpp/build -C Release --output-on-failure`.
+
 ## Table of contents
 
+- [Submission tour](#submission-tour)
 - [At a glance](#at-a-glance)
 - [What MOSAIC investigates](#what-mosaic-investigates)
 - [Architecture](#architecture)
