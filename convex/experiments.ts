@@ -4,6 +4,12 @@ import { action, mutation, query } from "./_generated/server";
 import type { Doc } from "./_generated/dataModel";
 import schema from "./schema";
 
+const nativeMode = v.union(
+  v.literal("auto"),
+  v.literal("native"),
+  v.literal("python"),
+);
+
 const errorInfo = v.object({
   stage: v.string(),
   exceptionType: v.string(),
@@ -163,6 +169,20 @@ export const recordConfig = mutation({
       nativeVersion: v.optional(v.string()),
       executionProvider: v.optional(v.union(v.literal("local"), v.literal("daytona"))),
       sandboxId: v.optional(v.string()),
+      requestedNativeMode: v.optional(nativeMode),
+      actualExecutionMode: v.optional(
+        v.union(
+          v.literal("native"),
+          v.literal("python"),
+          v.literal("mixed"),
+          v.literal("not_applicable"),
+        ),
+      ),
+      nativeExtensionLoaded: v.optional(v.boolean()),
+      nativeOperationsInvoked: v.optional(v.number()),
+      pythonOperationsInvoked: v.optional(v.number()),
+      pythonFallbackUsed: v.optional(v.boolean()),
+      fallbackReason: v.optional(v.string()),
     }),
     recordedAt: v.number(),
   },
