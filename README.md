@@ -1,4 +1,4 @@
-﻿# MOSAIC
+﻿# <img src="web/assets/favicon.svg" alt="MOSAIC logo" width="40" height="40" align="middle" /> MOSAIC
 
 > **Live site:** [https://useful-marlin-50.convex.site/](https://useful-marlin-50.convex.site/)
 
