@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -452,6 +453,10 @@ def test_simulation_regression_without_convex(
 
 
 def test_live_convex_persistence_if_available(tmp_path: Path) -> None:
+    if os.environ.get("MOSAIC_CONVEX_LIVE_TEST", "").strip() != "1":
+        pytest.skip(
+            "set MOSAIC_CONVEX_LIVE_TEST=1 to write synthetic fixtures to a live Convex deployment"
+        )
     rec = ExperimentRecorder()
     if not rec.client.is_available():
         pytest.skip("no live Convex backend available (expected without CONVEX_URL)")

@@ -9,7 +9,7 @@
 - **Convex deployment:** https://useful-marlin-50.convex.cloud
 - **Components:** none
 - **Partner stack:** convex, daytona, sentry
-- **Convex features:** schema, tables, indexes, queries, mutations, actions
+- **Convex features:** schema, tables, indexes, queries, mutations, actions, HTTP actions
 - **Auth:** none
 - **AI models:** none
 - **Started:** 2026-12-22T08:28:12Z
@@ -17,7 +17,7 @@
 
 ## Partner evidence
 
-- **Convex:** 7-table experiment schema with indexes, validated queries/mutations/action, idempotent persistence, and terminal lifecycle guards (`convex/schema.ts`, `convex/experiments.ts`, `python/mosaic_common/convex_client.py`). Verified on a hosted cloud dev deployment (`https://useful-marlin-50.convex.cloud`) with a real D1 run persisting metrics and 4 artifact references.
+- **Convex:** 7-table experiment schema with indexes, validated queries/mutations/action, HTTP actions, idempotent persistence, and terminal lifecycle guards (`convex/schema.ts`, `convex/experiments.ts`, `convex/http.ts`, `python/mosaic_common/convex_client.py`). Verified on a hosted cloud dev deployment (`https://useful-marlin-50.convex.cloud`) with real D1 and D5 runs persisting metrics and 4 artifact references each; the live ledger is served at `https://useful-marlin-50.convex.site/`.
 - **Daytona:** optional, off-by-default remote sandbox runner that transfers allowlisted source, installs dependencies, executes scenarios, and retrieves/validates artifacts (`python/mosaic_eval/daytona_runner.py`, `pyproject.toml`). Fake-transport tests pass; the configured API key returned `AuthenticationError: unauthorized`, so real remote execution stays unverified.
 - **Sentry:** optional, off-by-default Python SDK exception reporting with DSN validation, `before_send` scrubbing, and allowlisted context (`python/mosaic_common/observability.py`, `pyproject.toml`). Local SDK event construction verified; remote delivery unverified without a DSN.
 
@@ -69,4 +69,4 @@ Published the read-only recorded replay at https://opeblow.github.io/mosaic/ via
 Added the 2:56 product-reveal film link to `README.md` and ignored local film production output (`/demo-film/`). The film uses authentic replay captures and the audited 65-run campaign; the creative brief is `docs/DEMO_FILM_CREATIVE_BRIEF.md`.
 
 ### 2026-12-26 - working tree
-Provisioned hosted Convex cloud dev deployment `https://useful-marlin-50.convex.cloud` (`opeyemi-bolatito:mosaic`). Aligned `recordConfig`'s `host` validator in `convex/experiments.ts` with `convex/schema.ts`, then verified a real D1 seed-101 run persisted its experiment record, metrics, and 4 artifact references to the hosted backend (`mosaic_b708a36906bfbd2f907351e5`). Re-checked the configured Daytona credential: `AuthenticationError: unauthorized`; no remote sandbox execution claimed.
+Provisioned hosted Convex cloud dev deployment `https://useful-marlin-50.convex.cloud` (`opeyemi-bolatito:mosaic`). Aligned `recordConfig`'s `host` validator in `convex/experiments.ts` with `convex/schema.ts`, then verified real D1 seed-101 and D5 seed-105 runs persisted experiment records, metrics, and 4 artifact references each (`mosaic_b708a36906bfbd2f907351e5`, `mosaic_b8f2b82d85d4cd3331530a65`). Added `convex/http.ts` HTTP actions serving a live experiment ledger at `https://useful-marlin-50.convex.site/` and `/api/experiments`. Gated the live Convex pytest fixture behind `MOSAIC_CONVEX_LIVE_TEST=1` so normal test runs do not write synthetic rows to the hosted backend. Re-checked the configured Daytona credential: `AuthenticationError: unauthorized`; no remote sandbox execution claimed.

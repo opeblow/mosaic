@@ -30,6 +30,7 @@ https://youtu.be/fDmquBuUEvU
 ## Submission tour
 
 - **Live replay:** [https://opeblow.github.io/mosaic/](https://opeblow.github.io/mosaic/) — landing, `/simulator`, `/experiments`, `/method`, backed by 65 recorded runs.
+- **Live Convex ledger:** [https://useful-marlin-50.convex.site/](https://useful-marlin-50.convex.site/) — real experiments served from the hosted Convex backend (`/api/experiments`).
 - **Build log:** [`hackathon.md`](hackathon.md) — chronological, evidence-based development log and partner stack.
 - **Evaluation campaign:** [`docs/AUTONOMOUS_SYSTEM_EVALUATION.md`](docs/AUTONOMOUS_SYSTEM_EVALUATION.md) and [`docs/NATIVE_EQUIVALENCE.md`](docs/NATIVE_EQUIVALENCE.md).
 - **Partner code:** Convex (`convex/schema.ts`, `convex/experiments.ts`, `python/mosaic_common/convex_client.py`), Daytona (`python/mosaic_eval/daytona_runner.py`), Sentry (`python/mosaic_common/observability.py`).
@@ -117,7 +118,7 @@ These results are bounded simulation observations. They do not validate camera o
 | Integration | How MOSAIC uses it | Verification status |
 |---|---|---|
 | C++17 / pybind11 | Optional acceleration for geometry, collision, uncertainty, and batch candidate evaluation; Python remains the fallback/reference | Local build, CTest, and Python/native parity are documented in [`docs/CPP_IMPLEMENTATION.md`](docs/CPP_IMPLEMENTATION.md) and [`docs/NATIVE_EQUIVALENCE.md`](docs/NATIVE_EQUIVALENCE.md) |
-| Convex | Optional experiment metadata, status, metrics, artifact references, and failure persistence through the Convex HTTP API | Hosted cloud dev deployment `https://useful-marlin-50.convex.cloud` verified with a real D1 run persisting metrics and 4 artifact references; Convex function tests documented in [`docs/CONVEX_INTEGRATION.md`](docs/CONVEX_INTEGRATION.md). |
+| Convex | Experiment metadata, status, metrics, artifact references, failure persistence, and a live HTTP actions ledger | Hosted cloud dev deployment `https://useful-marlin-50.convex.cloud` verified with real D1 and D5 runs; live ledger at `https://useful-marlin-50.convex.site/` (`convex/http.ts`); see [`docs/CONVEX_INTEGRATION.md`](docs/CONVEX_INTEGRATION.md). |
 | Daytona | Optional isolated remote experiment runner; artifacts are downloaded and validated locally before the result is finalized | Adapter and fake-transport tests pass. A real API check returned `AuthenticationError: unauthorized`; no real sandbox or remote experiment is claimed. See [`docs/DAYTONA_ACTIVATION_ATTEMPT.md`](docs/DAYTONA_ACTIVATION_ATTEMPT.md). |
 | Sentry | Optional Python CLI exception reporting and structured operational events. Sensitive fields are scrubbed; no DSN means no SDK initialization or outbound event. | SDK behavior and event construction are tested locally. Remote Sentry delivery has not been verified because no valid DSN was configured. |
 | Browser replay | Local read-only pages for campaign evidence and timestamped experiment inspection | Serves saved files from `outputs/evaluations/autonomous_system_v1/`; it does not start a live vehicle or cloud simulation. |
