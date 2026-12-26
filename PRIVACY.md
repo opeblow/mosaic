@@ -4,7 +4,7 @@ MOSAIC is a local research application by default. It does not require an accoun
 
 ## Optional integrations
 
-- **Sentry:** when a valid `SENTRY_DSN` is configured and `SENTRY_ENABLED` is not disabled, unexpected CLI exceptions and allowlisted operational context may be sent to the configured Sentry project. Context is scrubbed for sensitive field names, breadcrumbs are disabled, request bodies are not attached, and tracing defaults to zero. Remote delivery has not been verified for this repository.
+- **Sentry:** when a valid `SENTRY_DSN` is configured and `SENTRY_ENABLED` is not disabled, unexpected CLI exceptions and allowlisted operational context may be sent to the configured Sentry project. Context is scrubbed for sensitive field names, breadcrumbs are disabled, request bodies are not attached, and tracing defaults to zero. Remote delivery has been verified for this repository (`event_id daeed2a807544299af611ce0ab8448e3`).
 - **Convex:** when a deployment URL is configured, experiment identifiers, scenario/seed metadata, status, metrics, and artifact references can be sent to that deployment. The current Convex functions do not implement authentication and are intended for local/research use.
 - **Daytona:** an opt-in remote run sends the allowlisted MOSAIC source and experiment configuration to a Daytona sandbox and retrieves generated artifacts. Real remote execution is currently unverified.
 

@@ -13,13 +13,13 @@
 - **Auth:** none
 - **AI models:** none
 - **Started:** 2026-12-22T08:28:12Z
-- **Last updated:** 2026-12-26T17:45:00Z
+- **Last updated:** 2026-12-26T17:55:00Z
 
 ## Partner evidence
 
 - **Convex:** 7-table experiment schema with indexes, validated queries/mutations/action, HTTP actions, idempotent persistence, and terminal lifecycle guards (`convex/schema.ts`, `convex/experiments.ts`, `convex/http.ts`, `convex/site_assets.ts`, `python/mosaic_common/convex_client.py`). Verified on a hosted cloud dev deployment (`https://useful-marlin-50.convex.cloud`) with real D1 and D5 runs persisting metrics and 4 artifact references each; `https://useful-marlin-50.convex.site/` serves the full MOSAIC frontend plus `/ledger` and `/api/ledger` backed live by Convex.
 - **Daytona:** optional, off-by-default remote sandbox runner that transfers allowlisted source, installs dependencies, executes scenarios, and retrieves/validates artifacts (`python/mosaic_eval/daytona_runner.py`, `pyproject.toml`). Fake-transport tests pass; the configured API key returned `AuthenticationError: unauthorized`, so real remote execution stays unverified.
-- **Sentry:** optional, off-by-default Python SDK exception reporting with DSN validation, `before_send` scrubbing, and allowlisted context (`python/mosaic_common/observability.py`, `pyproject.toml`). Local SDK event construction verified; remote delivery unverified without a DSN.
+- **Sentry:** optional, off-by-default Python SDK exception reporting with DSN validation, `before_send` scrubbing, and allowlisted context (`python/mosaic_common/observability.py`, `pyproject.toml`). Verified against the configured DSN with official `sentry-sdk 3.1.0`: envelope delivered to project `4512136300593232` (`event_id daeed2a807544299af611ce0ab8448e3`, flushed without transport errors).
 
 ## Log
 
@@ -69,4 +69,4 @@ Published the read-only recorded replay at https://opeblow.github.io/mosaic/ via
 Added the 2:56 product-reveal film link to `README.md` and ignored local film production output (`/demo-film/`). The film uses authentic replay captures and the audited 65-run campaign; the creative brief is `docs/DEMO_FILM_CREATIVE_BRIEF.md`.
 
 ### 2026-12-26 - working tree
-Provisioned hosted Convex cloud dev deployment `https://useful-marlin-50.convex.cloud` (`opeyemi-bolatito:mosaic`). Aligned `recordConfig`'s `host` validator in `convex/experiments.ts` with `convex/schema.ts`, then verified real D1 seed-101 and D5 seed-105 runs persisted experiment records, metrics, and 4 artifact references each (`mosaic_b708a36906bfbd2f907351e5`, `mosaic_b8f2b82d85d4cd3331530a65`). Added `convex/http.ts` and `convex/site_assets.ts` HTTP actions serving the full MOSAIC frontend at `https://useful-marlin-50.convex.site/` plus a live experiment ledger at `/ledger` and `/api/ledger`. Gated the live Convex pytest fixture behind `MOSAIC_CONVEX_LIVE_TEST=1` so normal test runs do not write synthetic rows to the hosted backend. Re-checked the configured Daytona credential: `AuthenticationError: unauthorized`; no remote sandbox execution claimed.
+Provisioned hosted Convex cloud dev deployment `https://useful-marlin-50.convex.cloud` (`opeyemi-bolatito:mosaic`). Aligned `recordConfig`'s `host` validator in `convex/experiments.ts` with `convex/schema.ts`, then verified real D1 seed-101 and D5 seed-105 runs persisted experiment records, metrics, and 4 artifact references each (`mosaic_b708a36906bfbd2f907351e5`, `mosaic_b8f2b82d85d4cd3331530a65`). Added `convex/http.ts` and `convex/site_assets.ts` HTTP actions serving the full MOSAIC frontend at `https://useful-marlin-50.convex.site/` plus a live experiment ledger at `/ledger` and `/api/ledger`. Gated the live Convex pytest fixture behind `MOSAIC_CONVEX_LIVE_TEST=1` so normal test runs do not write synthetic rows to the hosted backend. Configured Sentry DSN and verified real exception delivery (`event_id daeed2a807544299af611ce0ab8448e3`). Replaced and re-checked the Daytona credential across `get_limits`, `list`, `snapshots.list`, `get_project_budget`, and `list_audit_actions`: all returned `AuthenticationError: unauthorized`, so no remote sandbox execution is claimed.

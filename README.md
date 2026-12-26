@@ -120,7 +120,7 @@ These results are bounded simulation observations. They do not validate camera o
 | C++17 / pybind11 | Optional acceleration for geometry, collision, uncertainty, and batch candidate evaluation; Python remains the fallback/reference | Local build, CTest, and Python/native parity are documented in [`docs/CPP_IMPLEMENTATION.md`](docs/CPP_IMPLEMENTATION.md) and [`docs/NATIVE_EQUIVALENCE.md`](docs/NATIVE_EQUIVALENCE.md) |
 | Convex | Experiment metadata, status, metrics, artifact references, failure persistence, and HTTP actions serving the frontend and live ledger | Hosted cloud dev deployment `https://useful-marlin-50.convex.cloud` verified with real D1 and D5 runs; full frontend at `https://useful-marlin-50.convex.site/` and live ledger at `/ledger` (`convex/http.ts`, `convex/site_assets.ts`); see [`docs/CONVEX_INTEGRATION.md`](docs/CONVEX_INTEGRATION.md). |
 | Daytona | Optional isolated remote experiment runner; artifacts are downloaded and validated locally before the result is finalized | Adapter and fake-transport tests pass. A real API check returned `AuthenticationError: unauthorized`; no real sandbox or remote experiment is claimed. See [`docs/DAYTONA_ACTIVATION_ATTEMPT.md`](docs/DAYTONA_ACTIVATION_ATTEMPT.md). |
-| Sentry | Optional Python CLI exception reporting and structured operational events. Sensitive fields are scrubbed; no DSN means no SDK initialization or outbound event. | SDK behavior and event construction are tested locally. Remote Sentry delivery has not been verified because no valid DSN was configured. |
+| Sentry | Optional Python CLI exception reporting and structured operational events. Sensitive fields are scrubbed; no DSN means no SDK initialization or outbound event. | SDK behavior is tested locally and remote delivery is verified with `sentry-sdk 3.1.0` (`event_id daeed2a807544299af611ce0ab8448e3`, flushed without transport errors). |
 | Browser replay | Local read-only pages for campaign evidence and timestamped experiment inspection | Serves saved files from `outputs/evaluations/autonomous_system_v1/`; it does not start a live vehicle or cloud simulation. |
 | Revyl | Not integrated in the current repository | No workflow or usage is claimed. |
 
@@ -249,7 +249,7 @@ Install the optional SDK and configure `SENTRY_DSN` to send unexpected top-level
 python -m pip install -e '.[obs]'
 ```
 
-MOSAIC emits structured JSON operational logs to `stderr`. Sentry context is allowlisted and sensitive keys are scrubbed. Tracing defaults to a zero sample rate. Local event construction is tested; external event delivery is unverified.
+MOSAIC emits structured JSON operational logs to `stderr`. Sentry context is allowlisted and sensitive keys are scrubbed. Tracing defaults to a zero sample rate. Local event construction is tested and external delivery is verified (`sentry-sdk 3.1.0`, `event_id daeed2a807544299af611ce0ab8448e3`).
 
 ### Convex
 
@@ -294,7 +294,7 @@ Pull-request CI runs Python, C++ and frontend/Convex checks without Daytona cred
 - The campaign has limited scenario diversity. Traffic lights/signs, dense traffic, lane changes/merging, delayed observations, and broad false-positive robustness are not evaluated.
 - D3/D6 degraded sensing produces low tracking recall and many interventions; D5/D6 route completion is limited.
 - Local experiment artifacts are not included in the GitHub source tree. Follow the reproduction guide and evaluation protocol to generate them.
-- Daytona authentication and remote execution are unverified; Convex hosted persistence and Sentry event delivery are also unverified.
+- Daytona authentication and remote execution are unverified with the currently supplied key; Convex hosted persistence and Sentry event delivery are verified.
 
 ## Contributing
 

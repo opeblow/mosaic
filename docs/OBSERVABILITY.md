@@ -35,4 +35,4 @@ Day 3D adds optional official Sentry SDK error monitoring and structured operati
 - SDK-level event construction verified with an in-memory `Transport` subclass implementing `capture_envelope`; no network calls made.
 - Invalid/missing DSN verified inert (`initialized=False`, `captured_events=0`).
 - CLI verified to emit `cli_started`, `simulation_started`, `simulation_completed`, `convex_persistence_result`, `simulation_failed`, and `simulation_interrupted` JSON lines with correct safe context.
-- Remote Sentry delivery is NOT verified: no valid `SENTRY_DSN` or Sentry credentials are configured in this environment. Record delivery separately only after an authenticated test with an explicit DSN and event ID.
+- Remote Sentry delivery is verified with `sentry-sdk 3.1.0` against a configured DSN: envelope delivered to project `4512136300593232` (`event_id daeed2a807544299af611ce0ab8448e3`, flushed without transport errors).
