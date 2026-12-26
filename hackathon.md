@@ -3,7 +3,7 @@
 - **Project:** MOSAIC
 - **Event:** Build Break
 - **What it does:** Simulation-first autonomous-systems research platform that makes perception-to-planning decisions inspectable through deterministic replay and auditable artifacts.
-- **Live app:** https://opeblow.github.io/mosaic/
+- **Live app:** https://useful-marlin-50.convex.site/
 - **Repo:** https://github.com/opeblow/mosaic
 - **Frontend:** Other
 - **Convex deployment:** https://useful-marlin-50.convex.cloud
@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** none
 - **Started:** 2026-12-22T08:28:12Z
-- **Last updated:** 2026-12-26T09:23:00Z
+- **Last updated:** 2026-12-26T17:45:00Z
 
 ## Partner evidence
 

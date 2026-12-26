@@ -1,6 +1,6 @@
 ﻿# MOSAIC
 
-> **Live site:** [https://opeblow.github.io/mosaic/](https://opeblow.github.io/mosaic/)
+> **Live site:** [https://useful-marlin-50.convex.site/](https://useful-marlin-50.convex.site/)
 
 **Multidimensional Autonomous Systems for Intelligent Control**  
 A simulation-first engineering research platform for making autonomous-system decisions inspectable.
@@ -29,8 +29,8 @@ https://youtu.be/fDmquBuUEvU
 
 ## Submission tour
 
-- **Live replay:** [https://opeblow.github.io/mosaic/](https://opeblow.github.io/mosaic/) — landing, `/simulator`, `/experiments`, `/method`, backed by 65 recorded runs.
-- **Live Convex site:** [https://useful-marlin-50.convex.site/](https://useful-marlin-50.convex.site/) — full MOSAIC frontend served by Convex HTTP actions, with the live backend ledger at `/ledger` and `/api/ledger`.
+- **Live Convex site:** [https://useful-marlin-50.convex.site/](https://useful-marlin-50.convex.site/) — full MOSAIC frontend served by Convex HTTP actions (landing, `/simulator`, `/experiments`, `/method`), with the live backend ledger at `/ledger` and `/api/ledger`.
+- **Static replay mirror:** [https://opeblow.github.io/mosaic/](https://opeblow.github.io/mosaic/) — same 65 recorded runs on GitHub Pages.
 - **Build log:** [`hackathon.md`](hackathon.md) — chronological, evidence-based development log and partner stack.
 - **Evaluation campaign:** [`docs/AUTONOMOUS_SYSTEM_EVALUATION.md`](docs/AUTONOMOUS_SYSTEM_EVALUATION.md) and [`docs/NATIVE_EQUIVALENCE.md`](docs/NATIVE_EQUIVALENCE.md).
 - **Partner code:** Convex (`convex/schema.ts`, `convex/experiments.ts`, `python/mosaic_common/convex_client.py`), Daytona (`python/mosaic_eval/daytona_runner.py`), Sentry (`python/mosaic_common/observability.py`).
