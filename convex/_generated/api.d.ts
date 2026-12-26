@@ -9,6 +9,8 @@
  */
 
 import type * as experiments from "../experiments.js";
+import type * as http from "../http.js";
+import type * as site_assets from "../site_assets.js";
 
 import type {
   ApiFromModules,
@@ -18,6 +20,8 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   experiments: typeof experiments;
+  http: typeof http;
+  site_assets: typeof site_assets;
 }>;
 
 /**
